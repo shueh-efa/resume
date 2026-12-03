@@ -9,9 +9,21 @@ export interface ExternalLinkItem {
   category: ExternalLinkCategory;
 }
 
+export interface TrackingThresholds {
+  enabled: boolean;
+  idleTimeoutSec: number;
+  quickBounceSec: number;
+  minPageStaySec: number;
+  minCardExpandSec: number;
+}
+
 export interface SiteConfig {
   maintenanceMode: boolean;
   version: string;
+  api: {
+    baseUrl: string;
+    turnstileSiteKey: string;
+  };
   site: {
     title: string;
     description: string;
@@ -29,12 +41,17 @@ export interface SiteConfig {
     updatedAt: string;
   };
   externalLinks: ExternalLinkItem[];
-  tracking: {
-    enabled: boolean;
-    endpoint: string;
-    idleTimeoutSec: number;
-    quickBounceSec: number;
-    minPageStaySec: number;
-    minCardExpandSec: number;
-  };
+  tracking: TrackingThresholds;
+}
+
+export interface RemoteLinkOverride {
+  id: string;
+  url: string;
+  enabled: boolean;
+}
+
+export interface RemoteSiteConfigResponse {
+  maintenanceMode: boolean | null;
+  links: RemoteLinkOverride[];
+  source: 'cloudflare-worker';
 }

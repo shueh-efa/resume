@@ -1,11 +1,15 @@
+import type { ThemeMode } from '../hooks/useTheme';
 import type { SiteConfig } from '../types/siteConfig';
+import { ContactForm } from './ContactForm';
 import { ExternalArrowIcon, PlatformIcon, SketchNotebookIllustration } from './SketchIcons';
 
 interface MaintenanceBoardProps {
   config: SiteConfig;
+  theme: ThemeMode;
+  onExternalLinkClick: (linkId: string) => void;
 }
 
-export function MaintenanceBoard({ config }: MaintenanceBoardProps) {
+export function MaintenanceBoard({ config, theme, onExternalLinkClick }: MaintenanceBoardProps) {
   const activeLinks = config.externalLinks.filter((item) => item.enabled && item.url.trim().length > 0);
 
   return (
@@ -74,6 +78,7 @@ export function MaintenanceBoard({ config }: MaintenanceBoardProps) {
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => onExternalLinkClick(link.id)}
                   className="sketch-card-interactive group flex items-center justify-between gap-3 px-4 py-3.5 no-underline"
                   style={{ color: 'var(--ink-primary)' }}
                 >
@@ -125,8 +130,10 @@ export function MaintenanceBoard({ config }: MaintenanceBoardProps) {
               <span>v0.1｜手繪方格筆記雙色框架與公開平台導流看板上線</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="font-mono-note opacity-65">[ ]</span>
-              <span>v0.2｜站內私下留言板（防機器人驗證＋即時推播）上線</span>
+              <span className="font-mono-note font-bold" style={{ color: 'var(--pen-blue)' }}>
+                [✓]
+              </span>
+              <span>v0.2｜雲端免推 Git 秒切換設定、站內私下留言板與防閒置追蹤掛載</span>
             </li>
             <li className="flex items-start gap-2">
               <span className="font-mono-note opacity-65">[ ]</span>
@@ -135,6 +142,9 @@ export function MaintenanceBoard({ config }: MaintenanceBoardProps) {
           </ul>
         </div>
       </section>
+
+      {/* 維護期間保留開放：外部私下留言表單 */}
+      <ContactForm config={config} theme={theme} />
 
       {/* 極簡頁尾 */}
       <footer className="mt-6 flex flex-wrap items-center justify-between gap-2 px-1 text-xs" style={{ color: 'var(--ink-muted)' }}>

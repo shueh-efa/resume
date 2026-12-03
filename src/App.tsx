@@ -1,13 +1,14 @@
-import siteConfigRaw from '../content/site-config.json';
 import { MaintenanceBoard } from './components/MaintenanceBoard';
 import { ThemeToggle } from './components/ThemeToggle';
+import { useAnalyticsTracker } from './hooks/useAnalyticsTracker';
+import { useSiteConfig } from './hooks/useSiteConfig';
 import { useTheme } from './hooks/useTheme';
-import type { SiteConfig } from './types/siteConfig';
-
-const siteConfig = siteConfigRaw as SiteConfig;
 
 export function App() {
   const { theme, toggleTheme } = useTheme();
+  const siteConfig = useSiteConfig();
+  const activePage = siteConfig.maintenanceMode ? 'maintenance' : 'home';
+  const { trackExternalLinkClick } = useAnalyticsTracker(siteConfig, activePage);
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -40,9 +41,13 @@ export function App() {
         </div>
       </header>
 
-      {/* 依 site-config.json 的 maintenanceMode 一鍵切換維修看板或正式站 */}
+      {/* 依遠端 Cloudflare Workers 或本地備援 site-config.json 一鍵切換維修看板或正式站 */}
       {siteConfig.maintenanceMode ? (
-        <MaintenanceBoard config={siteConfig} />
+        <MaintenanceBoard
+          config={siteConfig}
+          theme={theme}
+          onExternalLinkClick={trackExternalLinkClick}
+        />
       ) : (
         <main className="mx-auto w-full max-w-3xl px-4 sm:px-6 py-12">
           <section className="sketch-card p-8 text-center space-y-2">

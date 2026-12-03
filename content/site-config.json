@@ -1,6 +1,10 @@
 {
   "maintenanceMode": true,
-  "version": "v0.1",
+  "version": "v0.2",
+  "api": {
+    "baseUrl": "",
+    "turnstileSiteKey": ""
+  },
   "site": {
     "title": "薛威明 (eFa)｜個人履歷與工程作品集",
     "description": "15+ 年軟體與遊戲研發歷練（含 9+ 年技術團隊帶領經驗），專注即時系統架構、前端效能最佳化與 AI 輔助研發流程。",
@@ -13,8 +17,8 @@
   "maintenance": {
     "badge": "履歷網站建置更新中",
     "title": "正在整理工程架構圖與實戰案例筆記",
-    "description": "本網站為個人履歷本體，目前正分階段建置專案實戰庫、架構圖解與互動閱讀體驗。維護期間您仍可先透過下方公開平台查看技術紀錄與作品脈絡。",
-    "nextMilestoneHint": "即將開放：站內私下留言板、專案三層漸進式閱讀與 A4 PDF 匯出",
+    "description": "本網站為個人履歷本體，目前正分階段建置專案實戰庫、架構圖解與互動閱讀體驗。維護期間您仍可透過下方公開平台查看技術紀錄，或直接填寫站內私下留言與我聯繫。",
+    "nextMilestoneHint": "即將開放：5 大完整分頁、專案三層漸進式展開與白底黑字 A4 PDF 匯出",
     "updatedAt": "2026-12-03"
   },
   "externalLinks": [
@@ -60,8 +64,7 @@
     }
   ],
   "tracking": {
-    "enabled": false,
-    "endpoint": "",
+    "enabled": true,
     "idleTimeoutSec": 30,
     "quickBounceSec": 4,
     "minPageStaySec": 2,

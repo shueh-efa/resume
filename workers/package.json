@@ -1,0 +1,23 @@
+{
+  "name": "shueh-efa-resume-worker",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "d1:migrate:local": "wrangler d1 migrations apply resume_db --local",
+    "d1:migrate:remote": "wrangler d1 migrations apply resume_db --remote",
+    "d1:summary": "wrangler d1 execute resume_db --remote --command \"SELECT year_month, COUNT(*) AS sessions, SUM(total_active_sec) AS total_sec FROM analytics_sessions GROUP BY year_month ORDER BY year_month DESC LIMIT 6;\"",
+    "d1:counters": "wrangler d1 execute resume_db --remote --command \"SELECT * FROM analytics_monthly_counters ORDER BY year_month DESC LIMIT 12;\"",
+    "d1:messages": "wrangler d1 execute resume_db --remote --command \"SELECT id, created_at_tw, sender_name, reply_contact, category, status, substr(message_body, 1, 80) AS preview FROM contact_messages ORDER BY id DESC LIMIT 20;\""
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250214.0",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.7",
+    "wrangler": "^3.109.0"
+  }
+}

@@ -1,0 +1,16 @@
+name = "shueh-efa-resume-api"
+main = "src/index.ts"
+compatibility_date = "2025-02-01"
+
+# 【防覆蓋關鍵設定】
+# 保留在 Cloudflare 網頁後台手動設定的所有動態環境變數（MAINTENANCE_MODE、LINK_*_URL、限流與熔斷上限），
+# 避免日後執行 wrangler deploy 時將後台已改好的設定覆蓋清空。
+# 嚴禁在此檔案寫死動態 [vars]；本機開發參數請寫在 workers/.dev.vars（已納入 .gitignore）。
+keep_vars = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "resume_db"
+# 建立 D1 資料庫後（npx wrangler d1 create resume_db），將輸出的 database_id 填入下方
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+migrations_dir = "migrations"
