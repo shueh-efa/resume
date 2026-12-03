@@ -2,8 +2,8 @@
   "maintenanceMode": true,
   "version": "v0.2",
   "api": {
-    "baseUrl": "",
-    "turnstileSiteKey": ""
+    "baseUrl": "https://shueh-efa-resume-api.shueh-efa.workers.dev",
+    "turnstileSiteKey": "0x4AAAAAAGdxA7fau52t4XAi"
   },
   "site": {
     "title": "薛威明 (eFa)｜個人履歷與工程作品集",

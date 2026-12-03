@@ -15,9 +15,9 @@
     "d1:messages": "wrangler d1 execute resume_db --remote --command \"SELECT id, created_at_tw, sender_name, reply_contact, category, status, substr(message_body, 1, 80) AS preview FROM contact_messages ORDER BY id DESC LIMIT 20;\""
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^4.20250214.0",
+    "@cloudflare/workers-types": "^5.20261201.1",
     "typescript": "^5.7.3",
     "vitest": "^3.0.7",
-    "wrangler": "^3.109.0"
+    "wrangler": "^4.170.0"
   }
 }

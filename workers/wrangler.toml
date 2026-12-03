@@ -12,5 +12,5 @@ keep_vars = true
 binding = "DB"
 database_name = "resume_db"
 # 建立 D1 資料庫後（npx wrangler d1 create resume_db），將輸出的 database_id 填入下方
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "a93d0789-5f55-48b2-bb24-7829f9295392"
 migrations_dir = "migrations"
