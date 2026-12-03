@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- 暖米白方格筆記紙底 -->
+  <rect x="4" y="4" width="56" height="56" rx="11" fill="#FCFBF7" />
+  <!-- 5mm 淡藍灰方格細線 -->
+  <path d="M18 5V59M32 5V59M46 5V59M5 18H59M5 32H59M5 46H59" stroke="#D8E1EC" stroke-width="1.2" />
+  <!-- 螢光黃麥克筆刷底 -->
+  <path d="M12 41.5C22 39.8 41 39.2 52 40.8" stroke="#FFE966" stroke-width="10" stroke-linecap="round" opacity="0.92" />
+  <!-- 墨黑手繪不規則外框 -->
+  <path d="M13 5.5C24 4.8 40 5.2 51 5.6C56.2 5.8 58.6 8.5 58.8 14C59.2 25 58.7 39 58.5 50.5C58.3 56 55.6 58.6 50 58.8C38.5 59.1 25 58.7 13.5 58.5C8 58.3 5.4 55.8 5.2 50C4.9 38.5 5.3 25 5.5 13.5C5.7 8.2 8.2 5.7 13 5.5Z" stroke="#1F2328" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- 手繪風格 eFa 縮寫字母（粗墨線，16px 小尺寸亦清晰可辨） -->
+  <text x="32" y="41" text-anchor="middle" font-family="'Segoe UI', 'Noto Sans TC', sans-serif" font-weight="800" font-size="22" letter-spacing="-0.5" fill="#1F2328">eFa</text>
+  <!-- 筆記本右上角藍筆小星號 -->
+  <path d="M49 14L49 20M46 17L52 17" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round" />
+</svg>

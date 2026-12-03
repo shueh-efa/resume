@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>薛威明 (eFa)｜個人履歷與工程作品集</title>
+    <meta
+      name="description"
+      content="薛威明 (eFa)｜AI 協作技術主管 / 資深前端與系統架構師。15+ 年軟體與遊戲研發歷練，專注即時系統架構、前端效能最佳化與雙 AI 協作研發流程。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="薛威明 (eFa)｜個人履歷與工程作品集" />
+    <meta
+      property="og:description"
+      content="AI 協作技術主管 / 資深前端與系統架構師｜個人履歷本體（目前建置更新中，歡迎先透過 GitHub 與 YouTube 瀏覽技術紀錄）。"
+    />
+    <meta property="og:url" content="https://shueh-efa.github.io/resume/" />
+    <link rel="icon" type="image/svg+xml" href="/resume/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 防閃爍主題初始化：進站預設跟隨系統深淺色，若使用者曾手動切換則優先套用 -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('resume-theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = stored === 'dark' || (!stored && prefersDark);
+          if (isDark) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (_) {
+          // 忽略瀏覽器隱私模式對 localStorage 的存取限制
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,70 @@
+{
+  "maintenanceMode": true,
+  "version": "v0.1",
+  "site": {
+    "title": "薛威明 (eFa)｜個人履歷與工程作品集",
+    "description": "15+ 年軟體與遊戲研發歷練（含 9+ 年技術團隊帶領經驗），專注即時系統架構、前端效能最佳化與 AI 輔助研發流程。",
+    "ownerNameZh": "薛威明",
+    "ownerNameEn": "Wei-Ming Hsueh",
+    "ownerAlias": "eFa",
+    "headline": "AI 協作技術主管 / 資深前端與系統架構師",
+    "subHeadline": "15+ 年軟體與遊戲研發歷練（含 9+ 年團隊帶領）｜專注即時系統架構、前端效能最佳化與雙 AI 協作研發流程"
+  },
+  "maintenance": {
+    "badge": "履歷網站建置更新中",
+    "title": "正在整理工程架構圖與實戰案例筆記",
+    "description": "本網站為個人履歷本體，目前正分階段建置專案實戰庫、架構圖解與互動閱讀體驗。維護期間您仍可先透過下方公開平台查看技術紀錄與作品脈絡。",
+    "nextMilestoneHint": "即將開放：站內私下留言板、專案三層漸進式閱讀與 A4 PDF 匯出",
+    "updatedAt": "2026-12-03"
+  },
+  "externalLinks": [
+    {
+      "id": "104",
+      "label": "104 人力銀行",
+      "description": "完整職涯經歷與關鍵字總覽",
+      "url": "",
+      "enabled": false,
+      "category": "job-platform"
+    },
+    {
+      "id": "cakeresume",
+      "label": "CakeResume",
+      "description": "模組化作品集與架構摘要",
+      "url": "",
+      "enabled": false,
+      "category": "job-platform"
+    },
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "description": "跨界領導力與專業職涯檔案",
+      "url": "",
+      "enabled": false,
+      "category": "job-platform"
+    },
+    {
+      "id": "github",
+      "label": "GitHub",
+      "description": "公開儲存庫與工程實作紀錄",
+      "url": "https://github.com/shueh-efa",
+      "enabled": true,
+      "category": "tech-channel"
+    },
+    {
+      "id": "youtube",
+      "label": "YouTube 技術分享頻道",
+      "description": "實機展示與內部技術分享影片（@efashueh）",
+      "url": "https://www.youtube.com/@efashueh",
+      "enabled": true,
+      "category": "tech-channel"
+    }
+  ],
+  "tracking": {
+    "enabled": false,
+    "endpoint": "",
+    "idleTimeoutSec": 30,
+    "quickBounceSec": 4,
+    "minPageStaySec": 2,
+    "minCardExpandSec": 2
+  }
+}

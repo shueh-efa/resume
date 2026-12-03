@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   方案 F：手繪方格筆記與麥克筆風（淺色暖米白 5mm 方格紙 / 深色數位黑板）
+   ========================================================================== */
+:root {
+  --paper-bg: #fcfbf7;
+  --paper-card: #ffffff;
+  --paper-card-soft: #f7f4eb;
+  --grid-line: rgba(148, 163, 184, 0.22);
+  --grid-line-major: rgba(100, 116, 139, 0.22);
+  --ink-primary: #1f2328;
+  --ink-secondary: #475569;
+  --ink-muted: #64748b;
+  --sketch-border: #1f2328;
+  --sketch-shadow: #1f2328;
+  --marker-yellow: rgba(255, 233, 102, 0.68);
+  --marker-green: rgba(134, 239, 172, 0.56);
+  --pen-blue: #2563eb;
+  --pen-red: #dc2626;
+}
+
+.dark {
+  --paper-bg: #181b1e;
+  --paper-card: #202429;
+  --paper-card-soft: #262b32;
+  --grid-line: rgba(148, 163, 184, 0.09);
+  --grid-line-major: rgba(148, 163, 184, 0.14);
+  --ink-primary: #f1f5f9;
+  --ink-secondary: #cbd5e1;
+  --ink-muted: #94a3b8;
+  --sketch-border: #d8e1ec;
+  --sketch-shadow: rgba(0, 0, 0, 0.65);
+  --marker-yellow: rgba(234, 179, 8, 0.28);
+  --marker-green: rgba(34, 197, 94, 0.24);
+  --pen-blue: #60a5fa;
+  --pen-red: #f87171;
+}
+
+@layer base {
+  html {
+    font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--ink-primary);
+    background-color: var(--paper-bg);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--paper-bg);
+    /* 5mm 方格筆記紙底紋（每 5 格一組微深主格線） */
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to right, var(--grid-line-major) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line-major) 1px, transparent 1px);
+    background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+}
+
+.font-mono-note {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* 手繪感不規則線框與硬邊微立體陰影 */
+.sketch-card {
+  background-color: var(--paper-card);
+  border: 2px solid var(--sketch-border);
+  border-radius: 14px 18px 15px 17px / 17px 14px 18px 15px;
+  box-shadow: 4px 4px 0 var(--sketch-shadow);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.2s ease;
+}
+
+.sketch-card-interactive {
+  background-color: var(--paper-card);
+  border: 2px solid var(--sketch-border);
+  border-radius: 12px 15px 13px 14px / 14px 12px 15px 13px;
+  box-shadow: 3px 3px 0 var(--sketch-shadow);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.2s ease;
+}
+
+.sketch-card-interactive:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--sketch-shadow);
+}
+
+.sketch-card-interactive:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--sketch-shadow);
+}
+
+.sketch-pill {
+  border: 1.75px solid var(--sketch-border);
+  border-radius: 999px 940px 980px 920px / 920px 980px 940px 999px;
+}
+
+/* 螢光麥克筆刷底高光 */
+.marker-yellow {
+  background: linear-gradient(104deg, transparent 0.8%, var(--marker-yellow) 2.5%, var(--marker-yellow) 97%, transparent 99%);
+  padding: 0.08em 0.36em;
+  border-radius: 4px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.marker-green {
+  background: linear-gradient(102deg, transparent 1%, var(--marker-green) 3%, var(--marker-green) 96.5%, transparent 99%);
+  padding: 0.08em 0.36em;
+  border-radius: 4px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}

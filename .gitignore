@@ -1,0 +1,19 @@
+# 套件與打包產物
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# 編輯器與系統暫存檔
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# 本機環境變數與機密（嚴禁進入公開版控）
+.env
+.env.*
+!.env.example
+.wrangler/
+.dev.vars
