@@ -11,6 +11,7 @@ LINK_CAKERESUME_URL=""
 LINK_LINKEDIN_URL=""
 LINK_GITHUB_URL="https://github.com/shueh-efa"
 LINK_YOUTUBE_URL="https://www.youtube.com/@efashueh"
+LINK_FACEBOOK_URL="https://www.facebook.com/profile.php?id=100064070170484"
 
 # --- CORS 與防攻擊／防爆參數（免推 Git，後台改數字秒生效） ---
 ALLOWED_ORIGIN="https://shueh-efa.github.io"

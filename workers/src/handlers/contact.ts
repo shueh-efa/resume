@@ -1,5 +1,12 @@
 import { ALLOWED_CATEGORIES, type ContactCategory, type ContactPayload, type Env } from '../types';
-import { getTaiwanTimestamp, hashIpAddress, jsonResponse, parsePositiveInt, sanitizePlainText } from '../utils';
+import {
+  getTaiwanTimestamp,
+  hashIpAddress,
+  isSafeHttpUrl,
+  jsonResponse,
+  parsePositiveInt,
+  sanitizePlainText,
+} from '../utils';
 
 export interface ContactHandlerDeps {
   fetchFn?: typeof fetch;
@@ -29,6 +36,39 @@ async function verifyTurnstile(
   return data.success === true;
 }
 
+function escapeTelegramHtml(text: string): string {
+  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+/**
+ * 格式化 Telegram HTML 推播訊息：
+ * - 回覆方式強制獨立換行，避免 Telegram 將中文冒號與 Email 誤判為異常 Basic Auth 網址
+ * - 若為純 http(s) 網址（如 LinkedIn）直接獨立顯示可點開；其餘（Email／電話／LINE）包 <code> 支援一鍵複製
+ */
+export function formatTelegramContactMessage(record: {
+  createdAtTw: string;
+  senderName: string;
+  replyContact: string;
+  category: ContactCategory;
+  messageBody: string;
+}): string {
+  const escapedReply = escapeTelegramHtml(record.replyContact);
+  const replyBlock = isSafeHttpUrl(record.replyContact)
+    ? `<b>回覆方式（點擊開啟連結）：</b>\n${escapedReply}`
+    : `<b>回覆方式（點擊一鍵複製）：</b>\n<code>${escapedReply}</code>`;
+
+  return [
+    '<b>📩 履歷網站收到新私下留言</b>',
+    `時間：${escapeTelegramHtml(record.createdAtTw)} (台灣時間)`,
+    `分類：${escapeTelegramHtml(record.category)}`,
+    `稱呼／單位：${escapeTelegramHtml(record.senderName)}`,
+    '',
+    replyBlock,
+    '---',
+    escapeTelegramHtml(record.messageBody),
+  ].join('\n');
+}
+
 async function sendTelegramNotification(
   env: Env,
   record: {
@@ -44,15 +84,7 @@ async function sendTelegramNotification(
   const chatId = env.TELEGRAM_CHAT_ID?.trim();
   if (!token || !chatId) return;
 
-  const text = [
-    '📩 履歷網站收到新私下留言',
-    `時間：${record.createdAtTw} (台灣時間)`,
-    `分類：${record.category}`,
-    `稱呼／單位：${record.senderName}`,
-    `回覆方式：${record.replyContact}`,
-    '---',
-    record.messageBody,
-  ].join('\n');
+  const text = formatTelegramContactMessage(record);
 
   await fetchFn(`https://api.telegram.org/bot${token}/sendMessage`, {
     method: 'POST',
@@ -60,6 +92,7 @@ async function sendTelegramNotification(
     body: JSON.stringify({
       chat_id: chatId,
       text,
+      parse_mode: 'HTML',
       disable_web_page_preview: true,
     }),
   });

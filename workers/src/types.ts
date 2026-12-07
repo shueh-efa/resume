@@ -8,6 +8,7 @@ export interface Env {
   LINK_LINKEDIN_URL?: string;
   LINK_GITHUB_URL?: string;
   LINK_YOUTUBE_URL?: string;
+  LINK_FACEBOOK_URL?: string;
 
   // --- CORS 與防爆參數（免推 Git，後台秒改） ---
   ALLOWED_ORIGIN?: string;
@@ -32,7 +33,7 @@ export const ALLOWED_CATEGORIES = [
 export type ContactCategory = (typeof ALLOWED_CATEGORIES)[number];
 
 export interface RemoteLinkOverride {
-  id: '104' | 'cakeresume' | 'linkedin' | 'github' | 'youtube';
+  id: '104' | 'cakeresume' | 'linkedin' | 'github' | 'youtube' | 'facebook';
   url: string;
   enabled: boolean;
 }

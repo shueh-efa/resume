@@ -7,6 +7,7 @@ const LINK_ENV_MAP: Array<{ id: RemoteLinkOverride['id']; envKey: keyof Env }> =
   { id: 'linkedin', envKey: 'LINK_LINKEDIN_URL' },
   { id: 'github', envKey: 'LINK_GITHUB_URL' },
   { id: 'youtube', envKey: 'LINK_YOUTUBE_URL' },
+  { id: 'facebook', envKey: 'LINK_FACEBOOK_URL' },
 ];
 
 /**

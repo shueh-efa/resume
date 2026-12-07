@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { handlePostContact } from '../src/handlers/contact';
+import { formatTelegramContactMessage, handlePostContact } from '../src/handlers/contact';
 import { resolveRemoteSiteConfig } from '../src/handlers/siteConfig';
 import { handlePostTrack } from '../src/handlers/track';
 import type { Env } from '../src/types';
@@ -96,6 +96,7 @@ describe('GET /api/site-config 動態設定解析', () => {
       LINK_CAKERESUME_URL: '',
       LINK_LINKEDIN_URL: 'javascript:alert(1)',
       LINK_GITHUB_URL: 'https://github.com/shueh-efa',
+      LINK_FACEBOOK_URL: 'https://www.facebook.com/profile.php?id=100064070170484',
     });
 
     const result = resolveRemoteSiteConfig(env);
@@ -105,7 +106,35 @@ describe('GET /api/site-config 動態設定解析', () => {
       { id: 'cakeresume', url: '', enabled: false },
       { id: 'linkedin', url: '', enabled: false },
       { id: 'github', url: 'https://github.com/shueh-efa', enabled: true },
+      { id: 'facebook', url: 'https://www.facebook.com/profile.php?id=100064070170484', enabled: true },
     ]);
+  });
+});
+
+describe('formatTelegramContactMessage HTML 格式化與防誤判連結', () => {
+  it('Email 與一般文字換行包 <code> 支援一鍵複製，並正確逸出 HTML 字元', () => {
+    const html = formatTelegramContactMessage({
+      createdAtTw: '2026-12-07 10:55:00',
+      senderName: 'A & B <團隊>',
+      replyContact: 'hr@example.com',
+      category: '職缺／面試邀約',
+      messageBody: '測試 <hello> & hi',
+    });
+    expect(html).toContain('<b>回覆方式（點擊一鍵複製）：</b>\n<code>hr@example.com</code>');
+    expect(html).toContain('A &amp; B &lt;團隊&gt;');
+    expect(html).toContain('測試 &lt;hello&gt; &amp; hi');
+  });
+
+  it('純 http(s) 網址（如 LinkedIn）獨立換行不包 <code>，可直接點擊開啟', () => {
+    const html = formatTelegramContactMessage({
+      createdAtTw: '2026-12-07 10:55:00',
+      senderName: '獵頭顧問',
+      replyContact: 'https://www.linkedin.com/in/example',
+      category: '職缺／面試邀約',
+      messageBody: '歡迎聊聊',
+    });
+    expect(html).toContain('<b>回覆方式（點擊開啟連結）：</b>\nhttps://www.linkedin.com/in/example');
+    expect(html).not.toContain('<code>https://www.linkedin.com/in/example</code>');
   });
 });
 

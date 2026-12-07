@@ -1,7 +1,7 @@
 export type ExternalLinkCategory = 'job-platform' | 'tech-channel';
 
 export interface ExternalLinkItem {
-  id: '104' | 'cakeresume' | 'linkedin' | 'github' | 'youtube' | string;
+  id: '104' | 'cakeresume' | 'linkedin' | 'github' | 'youtube' | 'facebook' | string;
   label: string;
   description: string;
   url: string;

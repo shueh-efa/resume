@@ -13,7 +13,7 @@
 
 - **動態開關與外部平台連結（填網址即自動啟用、留空即隱藏）**：
   - `MAINTENANCE_MODE`：`"true"` 或 `"false"`
-  - `LINK_104_URL`、`LINK_CAKERESUME_URL`、`LINK_LINKEDIN_URL`、`LINK_GITHUB_URL`、`LINK_YOUTUBE_URL`
+  - `LINK_104_URL`、`LINK_CAKERESUME_URL`、`LINK_LINKEDIN_URL`、`LINK_GITHUB_URL`、`LINK_YOUTUBE_URL`、`LINK_FACEBOOK_URL`
 - **防洗版限流與熔斷參數（後台改數字秒生效）**：
   - `RATE_LIMIT_10M_MAX`（預設 `1`）、`RATE_LIMIT_24H_MAX`（預設 `3`）、`DAILY_MESSAGE_LIMIT`（預設 `30`）
 - **防 `wrangler deploy` 覆蓋機制**：

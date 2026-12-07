@@ -61,6 +61,14 @@
       "url": "https://www.youtube.com/@efashueh",
       "enabled": true,
       "category": "tech-channel"
+    },
+    {
+      "id": "facebook",
+      "label": "Facebook 粉專｜薛習一定發文",
+      "description": "視覺化閱讀筆記與手繪方格圖解分享",
+      "url": "https://www.facebook.com/profile.php?id=100064070170484",
+      "enabled": true,
+      "category": "tech-channel"
     }
   ],
   "tracking": {
