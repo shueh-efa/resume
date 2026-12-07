@@ -11,7 +11,7 @@ export function KnowledgePage({ onOpenLightbox, onExternalLinkClick }: Knowledge
   return (
     <div className="space-y-8">
       {/* 知識工程與方格筆記方法論 */}
-      <section className="sketch-card sketch-notebook-page sketch-tape p-5 sm:p-7 space-y-5">
+      <section className="sketch-card sketch-notebook-page p-5 sm:p-7 space-y-5">
         <div className="space-y-1.5">
           <span className="text-sm font-hand font-bold" style={{ color: 'var(--pen-blue)' }}>
             KNOWLEDGE OPS · 連續 8+ 年手繪方格筆記與技術內訓
@@ -27,8 +27,8 @@ export function KnowledgePage({ onOpenLightbox, onExternalLinkClick }: Knowledge
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
           {knowledgeContent.methodSteps.map((item) => (
             <div key={item.step} className="sketch-sticky p-4 space-y-1.5">
-              <span className="text-sm font-hand font-bold" style={{ color: 'var(--pen-red)' }}>
-                STEP {item.step} ★
+              <span className="text-xs font-mono-note font-bold" style={{ color: 'var(--pen-red)' }}>
+                STEP {item.step}
               </span>
               <h2 className="text-sm sm:text-base font-extrabold">{item.title}</h2>
               <p className="text-xs leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>

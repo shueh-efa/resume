@@ -45,7 +45,7 @@ export function ProjectsPage({
 
   return (
     <div className="space-y-6">
-      <section className="sketch-card sketch-notebook-page sketch-tape p-5 sm:p-7 space-y-4">
+      <section className="sketch-card sketch-notebook-page p-5 sm:p-7 space-y-4">
         <div className="space-y-1.5">
           <span className="text-sm font-hand font-bold" style={{ color: 'var(--pen-blue)' }}>
             PROJECTS SHOWCASE · 三層漸進式閱讀

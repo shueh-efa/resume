@@ -9,7 +9,7 @@ export function ExperiencePage({ onExternalLinkClick }: ExperiencePageProps) {
   return (
     <div className="space-y-8">
       {/* 頂部導言與團隊領導力實績 */}
-      <section className="sketch-card sketch-notebook-page sketch-tape p-5 sm:p-7 space-y-5">
+      <section className="sketch-card sketch-notebook-page p-5 sm:p-7 space-y-5">
         <div className="space-y-1.5">
           <span className="text-sm font-hand font-bold" style={{ color: 'var(--pen-blue)' }}>
             EXPERIENCE &amp; LEADERSHIP · 2007 → 2026
@@ -40,7 +40,7 @@ export function ExperiencePage({ onExternalLinkClick }: ExperiencePageProps) {
       {/* 垂直手繪虛線職涯時間軸 */}
       <section className="space-y-4">
         <h2 className="text-xl font-extrabold tracking-tight">
-          <span className="marker-green sketch-underline-red">完整職涯演進（由近至遠）</span>
+          <span className="marker-green">完整職涯演進（由近至遠）</span>
         </h2>
 
         <div className="relative pl-6 sm:pl-8 space-y-5 before:content-[''] before:absolute before:left-2.5 sm:before:left-3 before:top-3 before:bottom-3 before:border-l-[2.5px] before:border-dashed before:border-[var(--sketch-border)]">
