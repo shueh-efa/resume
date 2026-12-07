@@ -189,23 +189,17 @@
   box-shadow: 1.5px 1.5px 0 var(--sketch-border);
 }
 
-/* 手繪便條紙（保留微傾紙感與折疊邊緣，但全站統一單一溫潤色系不花俏） */
+/* 手繪便條紙（純展示資訊卡：保留微傾紙感與折疊邊緣，不加 hover 位移以免誤導為可點擊） */
 .sketch-sticky {
   border: 1.8px solid var(--sketch-border);
   border-radius: 14px 22px 15px 19px / 18px 13px 20px 14px;
   background-color: var(--sticky-bg);
   box-shadow: 3px 3px 0 -0.5px var(--paper-bg), 3px 3px 0 0.8px var(--sketch-hatch);
   transform: rotate(-0.45deg);
-  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.2s ease;
 }
 
 .sketch-sticky:nth-child(even) {
   transform: rotate(0.45deg);
-}
-
-.sketch-sticky:hover {
-  transform: rotate(0deg) translateY(-1.5px);
-  box-shadow: 4px 4px 0 -0.5px var(--paper-bg), 4px 4px 0 0.8px var(--sketch-border);
 }
 
 .sketch-pill {
