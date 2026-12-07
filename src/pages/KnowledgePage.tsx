@@ -11,31 +11,24 @@ export function KnowledgePage({ onOpenLightbox, onExternalLinkClick }: Knowledge
   return (
     <div className="space-y-8">
       {/* 知識工程與方格筆記方法論 */}
-      <section className="sketch-card p-5 sm:p-7 space-y-5">
+      <section className="sketch-card sketch-notebook-page sketch-tape p-5 sm:p-7 space-y-5">
         <div className="space-y-1.5">
-          <span className="text-xs font-mono-note font-semibold" style={{ color: 'var(--pen-blue)' }}>
+          <span className="text-sm font-hand font-bold" style={{ color: 'var(--pen-blue)' }}>
             KNOWLEDGE OPS · 連續 8+ 年手繪方格筆記與技術內訓
           </span>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            {knowledgeContent.intro.headline}
+            <span className="sketch-underline">{knowledgeContent.intro.headline}</span>
           </h1>
           <p className="text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
             {knowledgeContent.intro.description}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
           {knowledgeContent.methodSteps.map((item) => (
-            <div
-              key={item.step}
-              className="rounded-xl border-2 p-4 space-y-1.5"
-              style={{
-                borderColor: 'var(--sketch-border)',
-                backgroundColor: 'var(--paper-card-soft)',
-              }}
-            >
-              <span className="text-xs font-mono-note font-bold" style={{ color: 'var(--pen-red)' }}>
-                STEP {item.step}
+            <div key={item.step} className="sketch-sticky p-4 space-y-1.5">
+              <span className="text-sm font-hand font-bold" style={{ color: 'var(--pen-red)' }}>
+                STEP {item.step} ★
               </span>
               <h2 className="text-sm sm:text-base font-extrabold">{item.title}</h2>
               <p className="text-xs leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
@@ -57,9 +50,9 @@ export function KnowledgePage({ onOpenLightbox, onExternalLinkClick }: Knowledge
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {knowledgeContent.handDrawnNotes.map((note) => (
-            <article key={note.id} className="sketch-card overflow-hidden flex flex-col">
+            <article key={note.id} className="sketch-card sketch-tape overflow-visible flex flex-col">
               <button
                 type="button"
                 onClick={() =>

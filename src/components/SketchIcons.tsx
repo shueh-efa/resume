@@ -91,6 +91,61 @@ export function ExternalArrowIcon(props: IconProps) {
   );
 }
 
+/** 極輕量手繪紅筆星星塗鴉（用於重點標註） */
+export function SketchStarDoodle({ className = 'w-5 h-5' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 28 28" fill="none" className={className} aria-hidden="true">
+      <path
+        d="M14 3.2L16.3 10.6L24.2 10.4L17.9 15.1L20.3 23.1L13.8 18.2L7.3 22.8L9.9 15.2L3.8 10.2L11.5 10.5L14 3.2Z"
+        fill="var(--marker-yellow)"
+        stroke="var(--pen-red)"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+/** 極輕量手繪鋼筆／麥克筆小插圖（用於 Hero 與頁首點綴） */
+export function SketchPenDoodle({ className = 'w-7 h-7' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 36 36" fill="none" className={className} aria-hidden="true">
+      <path
+        d="M6 30L10.5 19.5L24.5 5.5C26 4 28.5 4 30 5.5C31.5 7 31.5 9.5 30 11L16 25L6 30Z"
+        fill="var(--marker-yellow)"
+        stroke="var(--sketch-border)"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path d="M21 9L26.5 14.5" stroke="var(--sketch-border)" strokeWidth="2" strokeLinecap="round" />
+      <path d="M6 30L11.5 28.5" stroke="var(--pen-blue)" strokeWidth="2.4" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** 極輕量手繪彎曲箭頭塗鴉 */
+export function SketchCurvedArrow({ className = 'w-8 h-5' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 44 22" fill="none" className={className} aria-hidden="true">
+      <path
+        d="M3 16C12 5 26 4 38 11"
+        stroke="var(--pen-red)"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+      />
+      <path
+        d="M32 6.5L39.5 11.5L32.5 16.5"
+        stroke="var(--pen-red)"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export function PlatformIcon({ id, className = 'w-5 h-5' }: { id: string; className?: string }) {
   switch (id) {
     case 'github':

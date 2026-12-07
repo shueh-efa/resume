@@ -3,38 +3,55 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ==========================================================================
-   方案 F：手繪方格筆記與麥克筆風（淺色暖米白 5mm 方格紙 / 深色數位黑板）
+   方案 F（強化版）：真・手繪方格筆記與麥克筆風
+   零大背景圖，全由純 CSS 格線平鋪 ＋ 極小 SVG 零件拼出強烈手繪筆記本質感
    ========================================================================== */
 :root {
-  --paper-bg: #fcfbf7;
-  --paper-card: #ffffff;
-  --paper-card-soft: #f7f4eb;
-  --grid-line: rgba(148, 163, 184, 0.22);
-  --grid-line-major: rgba(100, 116, 139, 0.22);
-  --ink-primary: #1f2328;
-  --ink-secondary: #475569;
-  --ink-muted: #64748b;
-  --sketch-border: #1f2328;
-  --sketch-shadow: #1f2328;
-  --marker-yellow: rgba(255, 233, 102, 0.68);
-  --marker-green: rgba(134, 239, 172, 0.56);
-  --pen-blue: #2563eb;
+  --paper-bg: #fbf8ef;
+  --paper-card: #fffef9;
+  --paper-card-soft: #f5efe0;
+  --sticky-yellow: #fef7c3;
+  --sticky-mint: #dcfce7;
+  --sticky-blue: #e0f2fe;
+  --tape-bg: rgba(250, 224, 120, 0.52);
+  --tape-stripe: rgba(217, 170, 50, 0.16);
+  --grid-line: rgba(120, 145, 178, 0.24);
+  --grid-line-major: rgba(88, 114, 152, 0.28);
+  --margin-red: rgba(220, 38, 38, 0.28);
+  --ink-primary: #1d2129;
+  --ink-secondary: #3f4a59;
+  --ink-muted: #5c697a;
+  --sketch-border: #1d2129;
+  --sketch-hatch: rgba(29, 33, 41, 0.34);
+  --sketch-shadow: #1d2129;
+  --marker-yellow: rgba(255, 232, 84, 0.78);
+  --marker-green: rgba(110, 231, 160, 0.62);
+  --marker-pink: rgba(253, 164, 175, 0.48);
+  --pen-blue: #1d4ed8;
   --pen-red: #dc2626;
 }
 
 .dark {
-  --paper-bg: #181b1e;
-  --paper-card: #202429;
-  --paper-card-soft: #262b32;
-  --grid-line: rgba(148, 163, 184, 0.09);
-  --grid-line-major: rgba(148, 163, 184, 0.14);
+  --paper-bg: #171a1e;
+  --paper-card: #1f242b;
+  --paper-card-soft: #262c35;
+  --sticky-yellow: #332e1c;
+  --sticky-mint: #1b3126;
+  --sticky-blue: #1c2c3d;
+  --tape-bg: rgba(234, 179, 8, 0.22);
+  --tape-stripe: rgba(255, 255, 255, 0.06);
+  --grid-line: rgba(148, 163, 184, 0.1);
+  --grid-line-major: rgba(148, 163, 184, 0.17);
+  --margin-red: rgba(248, 113, 113, 0.24);
   --ink-primary: #f1f5f9;
   --ink-secondary: #cbd5e1;
   --ink-muted: #94a3b8;
-  --sketch-border: #d8e1ec;
-  --sketch-shadow: rgba(0, 0, 0, 0.65);
-  --marker-yellow: rgba(234, 179, 8, 0.28);
-  --marker-green: rgba(34, 197, 94, 0.24);
+  --sketch-border: #dbe4ef;
+  --sketch-hatch: rgba(219, 228, 239, 0.26);
+  --sketch-shadow: rgba(0, 0, 0, 0.72);
+  --marker-yellow: rgba(234, 179, 8, 0.32);
+  --marker-green: rgba(34, 197, 94, 0.28);
+  --marker-pink: rgba(244, 63, 94, 0.26);
   --pen-blue: #60a5fa;
   --pen-red: #f87171;
 }
@@ -51,13 +68,13 @@
     margin: 0;
     min-height: 100vh;
     background-color: var(--paper-bg);
-    /* 純 CSS 5mm 方格筆記紙底紋（零圖片流量、每 5 格一組微深主格線） */
+    /* 純 CSS 5mm 手繪方格筆記紙底紋（零圖片流量） */
     background-image:
       linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
       linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
       linear-gradient(to right, var(--grid-line-major) 1px, transparent 1px),
       linear-gradient(to bottom, var(--grid-line-major) 1px, transparent 1px);
-    background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+    background-size: 22px 22px, 22px 22px, 110px 110px, 110px 110px;
     transition: background-color 0.2s ease, color 0.2s ease;
   }
 }
@@ -66,25 +83,98 @@
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
-/* 手繪感不規則線框與硬邊微立體陰影 */
+.font-hand {
+  font-family: 'Patrick Hand', 'Noto Sans TC', cursive, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+/* ==========================================================================
+   手繪代針筆線框 ＋ 斜線陰影（Cross-hatch Shadow，像親手畫出來的陰影）
+   ========================================================================== */
 .sketch-card {
+  position: relative;
   background-color: var(--paper-card);
-  border: 2px solid var(--sketch-border);
-  border-radius: 14px 18px 15px 17px / 17px 14px 18px 15px;
-  box-shadow: 4px 4px 0 var(--sketch-shadow);
-  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.2s ease;
+  border: 2.2px solid var(--sketch-border);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  box-shadow: 5px 5px 0 -1px var(--paper-bg), 5px 5px 0 1px var(--sketch-border);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.2s ease;
+}
+
+.sketch-card::after {
+  content: '';
+  position: absolute;
+  inset: 6px -7px -7px 6px;
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--sketch-hatch) 0px,
+    var(--sketch-hatch) 1.5px,
+    transparent 1.5px,
+    transparent 5.5px
+  );
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* 活頁筆記本主卡：左側紅線邊界 ＋ 圓形裝訂孔 */
+.sketch-notebook-page {
+  padding-left: 1.75rem;
+  background-image:
+    linear-gradient(to right, transparent 22px, var(--margin-red) 22px, var(--margin-red) 23.5px, transparent 23.5px),
+    linear-gradient(to right, transparent 26px, var(--margin-red) 26px, var(--margin-red) 27px, transparent 27px);
+}
+
+@media (min-width: 640px) {
+  .sketch-notebook-page {
+    padding-left: 3.1rem;
+    background-image:
+      radial-gradient(circle at 14px 44px, var(--paper-bg) 5.5px, var(--sketch-border) 5.5px, var(--sketch-border) 7px, transparent 7px),
+      radial-gradient(circle at 14px 50%, var(--paper-bg) 5.5px, var(--sketch-border) 5.5px, var(--sketch-border) 7px, transparent 7px),
+      radial-gradient(circle at 14px calc(100% - 44px), var(--paper-bg) 5.5px, var(--sketch-border) 5.5px, var(--sketch-border) 7px, transparent 7px),
+      linear-gradient(to right, transparent 34px, var(--margin-red) 34px, var(--margin-red) 35.5px, transparent 35.5px),
+      linear-gradient(to right, transparent 38px, var(--margin-red) 38px, var(--margin-red) 39px, transparent 39px);
+  }
+}
+
+/* 紙膠帶裝飾（Washi Tape，純 CSS 半透明斜紋，零圖片） */
+.sketch-tape {
+  position: relative;
+}
+
+.sketch-tape::before {
+  content: '';
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 96px;
+  height: 22px;
+  transform: translateX(-50%) rotate(-2.2deg);
+  background-color: var(--tape-bg);
+  background-image: repeating-linear-gradient(
+    -55deg,
+    var(--tape-stripe) 0px,
+    var(--tape-stripe) 4px,
+    transparent 4px,
+    transparent 9px
+  );
+  border-left: 2px dotted rgba(120, 100, 40, 0.35);
+  border-right: 2px dotted rgba(120, 100, 40, 0.35);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  pointer-events: none;
+  z-index: 2;
 }
 
 .sketch-card-interactive {
+  position: relative;
   background-color: var(--paper-card);
   border: 2px solid var(--sketch-border);
-  border-radius: 12px 15px 13px 14px / 14px 12px 15px 13px;
+  border-radius: 185px 14px 195px 14px / 14px 195px 14px 185px;
   box-shadow: 3px 3px 0 var(--sketch-shadow);
   transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.2s ease;
 }
 
 .sketch-card-interactive:hover {
-  transform: translate(-2px, -2px);
+  transform: translate(-2px, -2px) rotate(-0.35deg);
   box-shadow: 5px 5px 0 var(--sketch-shadow);
 }
 
@@ -93,26 +183,96 @@
   box-shadow: 1px 1px 0 var(--sketch-shadow);
 }
 
-.sketch-pill {
-  border: 1.75px solid var(--sketch-border);
-  border-radius: 999px 940px 980px 920px / 920px 980px 940px 999px;
+/* 微傾斜手繪便利貼（Sticky Note） */
+.sketch-sticky {
+  border: 1.9px solid var(--sketch-border);
+  border-radius: 12px 24px 14px 20px / 18px 12px 22px 14px;
+  background-color: var(--sticky-yellow);
+  box-shadow: 3px 3px 0 var(--sketch-hatch);
+  transform: rotate(-0.55deg);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
-/* 螢光麥克筆刷底高光 */
+.sketch-sticky:nth-child(even) {
+  background-color: var(--sticky-mint);
+  transform: rotate(0.55deg);
+}
+
+.sketch-sticky:nth-child(3n) {
+  background-color: var(--sticky-blue);
+  transform: rotate(-0.35deg);
+}
+
+.sketch-sticky:hover {
+  transform: rotate(0deg) translateY(-2px);
+  box-shadow: 4px 5px 0 var(--sketch-shadow);
+}
+
+.sketch-pill {
+  border: 1.9px solid var(--sketch-border);
+  border-radius: 255px 25px 225px 25px / 25px 225px 25px 255px;
+}
+
+/* 手繪波浪底線（極小 inline SVG 平鋪，零外部請求） */
+.sketch-underline {
+  display: inline-block;
+  padding-bottom: 5px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='6' viewBox='0 0 24 6'%3E%3Cpath d='M0 4 Q6 0 12 3.5 T24 3.5' fill='none' stroke='%232563eb' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: left bottom;
+  background-size: 24px 6px;
+}
+
+.sketch-underline-red {
+  display: inline-block;
+  padding-bottom: 5px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='6' viewBox='0 0 24 6'%3E%3Cpath d='M0 4 Q6 0 12 3.5 T24 3.5' fill='none' stroke='%23dc2626' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: left bottom;
+  background-size: 24px 6px;
+}
+
+/* 手繪感雙筆觸麥克筆刷底高光 */
 .marker-yellow {
-  background: linear-gradient(104deg, transparent 0.8%, var(--marker-yellow) 2.5%, var(--marker-yellow) 97%, transparent 99%);
-  padding: 0.08em 0.36em;
-  border-radius: 4px;
+  background: linear-gradient(
+    102deg,
+    transparent 0.6%,
+    var(--marker-yellow) 2.2%,
+    var(--marker-yellow) 96.5%,
+    transparent 99.2%
+  );
+  padding: 0.08em 0.42em;
+  border-radius: 6px 3px 8px 4px;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
 
 .marker-green {
-  background: linear-gradient(102deg, transparent 1%, var(--marker-green) 3%, var(--marker-green) 96.5%, transparent 99%);
-  padding: 0.08em 0.36em;
-  border-radius: 4px;
+  background: linear-gradient(
+    99deg,
+    transparent 0.8%,
+    var(--marker-green) 2.5%,
+    var(--marker-green) 96%,
+    transparent 99%
+  );
+  padding: 0.08em 0.42em;
+  border-radius: 4px 8px 3px 7px;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
+}
+
+/* 手繪虛線分隔線 */
+.sketch-divider {
+  border: 0;
+  height: 2px;
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--sketch-border) 0,
+    var(--sketch-border) 8px,
+    transparent 8px,
+    transparent 14px
+  );
+  opacity: 0.38;
 }
 
 /* ==========================================================================

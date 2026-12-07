@@ -1,5 +1,11 @@
 import { useState } from 'react';
-import { ExternalArrowIcon, PlatformIcon } from '../components/SketchIcons';
+import {
+  ExternalArrowIcon,
+  PlatformIcon,
+  SketchCurvedArrow,
+  SketchPenDoodle,
+  SketchStarDoodle,
+} from '../components/SketchIcons';
 import { featuredProjects, profileContent } from '../data/contentLoader';
 import type { RouteKey } from '../types/content';
 import type { SiteConfig } from '../types/siteConfig';
@@ -16,27 +22,28 @@ export function HomePage({ config, onNavigate, onExternalLinkClick }: HomePagePr
 
   return (
     <div className="space-y-8">
-      {/* Hero 頂部個人定位卡（30 秒快速認識） */}
-      <section className="sketch-card p-6 sm:p-8 space-y-5">
+      {/* Hero 頂部個人定位卡（活頁筆記本紅線＋裝訂孔＋紙膠帶） */}
+      <section className="sketch-card sketch-notebook-page sketch-tape p-6 sm:p-8 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span
-            className="sketch-pill inline-flex items-center gap-2 px-3 py-1 text-xs font-mono-note font-semibold"
+            className="sketch-pill inline-flex items-center gap-2 px-3 py-1 text-xs font-hand font-bold"
             style={{ backgroundColor: 'var(--marker-yellow)' }}
           >
-            <span className="w-2 h-2 rounded-full inline-block" style={{ backgroundColor: 'var(--pen-blue)' }} />
-            個人履歷本體 · {config.version}
+            <SketchPenDoodle className="w-4 h-4" />
+            eFa&apos;s Field Notebook · {config.version}
           </span>
-          <span className="text-xs font-mono-note" style={{ color: 'var(--ink-muted)' }}>
+          <span className="text-sm font-hand font-semibold" style={{ color: 'var(--ink-muted)' }}>
             {config.site.ownerNameEn} ({config.site.ownerAlias})
           </span>
         </div>
 
         <div className="space-y-2.5">
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-            {config.site.ownerNameZh}{' '}
-            <span className="text-xl sm:text-2xl font-mono-note font-semibold" style={{ color: 'var(--pen-blue)' }}>
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight flex flex-wrap items-center gap-2">
+            <span className="sketch-underline">{config.site.ownerNameZh}</span>
+            <span className="text-2xl sm:text-3xl font-hand font-bold" style={{ color: 'var(--pen-blue)' }}>
               ({config.site.ownerAlias})
             </span>
+            <SketchStarDoodle className="w-6 h-6" />
           </h1>
           <p className="text-base sm:text-lg font-bold leading-snug">
             <span className="marker-yellow">{profileContent.headline}</span>
@@ -46,21 +53,14 @@ export function HomePage({ config, onNavigate, onExternalLinkClick }: HomePagePr
           </p>
         </div>
 
-        {/* 4 格快速背景標籤 */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+        {/* 4 格手繪便利貼背景標籤 */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
           {profileContent.quickFacts.map((fact) => (
-            <div
-              key={fact.label}
-              className="rounded-xl border px-3.5 py-2.5"
-              style={{
-                borderColor: 'var(--grid-line-major)',
-                backgroundColor: 'var(--paper-card-soft)',
-              }}
-            >
-              <div className="text-[11px] font-mono-note" style={{ color: 'var(--ink-muted)' }}>
-                {fact.label}
+            <div key={fact.label} className="sketch-sticky px-4 py-2.5">
+              <div className="text-xs font-hand font-bold" style={{ color: 'var(--pen-blue)' }}>
+                # {fact.label}
               </div>
-              <div className="text-xs sm:text-sm font-semibold mt-0.5">{fact.value}</div>
+              <div className="text-xs sm:text-sm font-bold mt-0.5">{fact.value}</div>
             </div>
           ))}
         </div>
@@ -96,8 +96,9 @@ export function HomePage({ config, onNavigate, onExternalLinkClick }: HomePagePr
       <section className="space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">
-              <span className="marker-green">精選 3 件跨階段代表作</span>
+            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight flex items-center gap-2">
+              <span className="marker-green sketch-underline-red">精選 3 件跨階段代表作</span>
+              <SketchCurvedArrow className="w-8 h-5 hidden sm:inline-block" />
             </h2>
             <p className="text-xs sm:text-sm mt-1" style={{ color: 'var(--ink-muted)' }}>
               點擊任一代表作可直達專案實戰庫展開痛點、數據對比、Mermaid 系統流程圖與底層權衡細節
@@ -121,7 +122,7 @@ export function HomePage({ config, onNavigate, onExternalLinkClick }: HomePagePr
                 key={project.id}
                 type="button"
                 onClick={() => onNavigate('projects', { hash: `project-${project.id}` })}
-                className="sketch-card-interactive p-5 text-left flex flex-col justify-between gap-4 cursor-pointer"
+                className="sketch-card-interactive sketch-tape p-5 pt-6 text-left flex flex-col justify-between gap-4 cursor-pointer"
               >
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between gap-2">

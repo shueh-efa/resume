@@ -60,11 +60,11 @@ export function App() {
                 className="w-8 h-8 rounded-md select-none"
               />
               <div className="leading-tight">
-                <span className="font-mono-note font-bold text-sm tracking-tight block">
+                <span className="font-hand font-bold text-lg tracking-wide block leading-none">
                   eFa.notes
                 </span>
                 <span className="text-[11px]" style={{ color: 'var(--ink-muted)' }}>
-                  {siteConfig.site.ownerNameZh} · 履歷本體
+                  {siteConfig.site.ownerNameZh} · 手繪履歷筆記
                 </span>
               </div>
             </button>

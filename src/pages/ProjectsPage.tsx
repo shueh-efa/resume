@@ -45,12 +45,14 @@ export function ProjectsPage({
 
   return (
     <div className="space-y-6">
-      <section className="sketch-card p-5 sm:p-7 space-y-4">
+      <section className="sketch-card sketch-notebook-page sketch-tape p-5 sm:p-7 space-y-4">
         <div className="space-y-1.5">
-          <span className="text-xs font-mono-note font-semibold" style={{ color: 'var(--pen-blue)' }}>
+          <span className="text-sm font-hand font-bold" style={{ color: 'var(--pen-blue)' }}>
             PROJECTS SHOWCASE · 三層漸進式閱讀
           </span>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">專案實戰庫</h1>
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            <span className="sketch-underline">專案實戰庫</span>
+          </h1>
           <p className="text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
             每件專案皆採三層設計：先用 5 秒掃描改善前後戰果，點開可閱讀痛點與 Mermaid 系統流程圖，最底層提供技術主管深挖架構權衡取捨。
           </p>

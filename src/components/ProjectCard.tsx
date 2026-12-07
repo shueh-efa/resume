@@ -3,7 +3,7 @@ import type { ThemeMode } from '../hooks/useTheme';
 import type { ProjectItem } from '../types/content';
 import type { LightboxImage } from './LightboxModal';
 import { MermaidDiagram } from './MermaidDiagram';
-import { ExternalArrowIcon } from './SketchIcons';
+import { ExternalArrowIcon, SketchStarDoodle } from './SketchIcons';
 
 interface ProjectCardProps {
   project: ProjectItem;
@@ -74,7 +74,7 @@ export function ProjectCard({
   };
 
   return (
-    <article id={`project-${project.id}`} className="sketch-card p-5 sm:p-7 space-y-5 scroll-mt-24">
+    <article id={`project-${project.id}`} className="sketch-card sketch-notebook-page sketch-tape p-5 sm:p-7 space-y-5 scroll-mt-24">
       {/* 第 1 層：5 秒掃描外觀 */}
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -120,24 +120,18 @@ export function ProjectCard({
           </p>
         </div>
 
-        {/* 改善前後數據對比標籤（視覺積木 1） */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 pt-1">
+        {/* 改善前後數據對比便利貼（視覺積木 1） */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
           {project.impactBadges.map((badge) => (
-            <div
-              key={badge.label}
-              className="rounded-xl border-2 px-3.5 py-2.5 space-y-1"
-              style={{
-                borderColor: 'var(--sketch-border)',
-                backgroundColor: 'var(--paper-card-soft)',
-              }}
-            >
-              <div className="text-[11px] font-mono-note font-semibold" style={{ color: 'var(--ink-muted)' }}>
+            <div key={badge.label} className="sketch-sticky px-3.5 py-2.5 space-y-1">
+              <div className="text-xs font-hand font-bold flex items-center gap-1" style={{ color: 'var(--pen-blue)' }}>
+                <SketchStarDoodle className="w-3.5 h-3.5 shrink-0" />
                 {badge.label}
               </div>
-              <div className="text-xs line-through opacity-70" style={{ color: 'var(--ink-secondary)' }}>
+              <div className="text-xs line-through opacity-75" style={{ color: 'var(--ink-secondary)' }}>
                 {badge.before}
               </div>
-              <div className="text-xs sm:text-sm font-bold">
+              <div className="text-xs sm:text-sm font-extrabold">
                 <span className="marker-green">→ {badge.after}</span>
               </div>
             </div>

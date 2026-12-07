@@ -9,12 +9,14 @@ export function ExperiencePage({ onExternalLinkClick }: ExperiencePageProps) {
   return (
     <div className="space-y-8">
       {/* 頂部導言與團隊領導力實績 */}
-      <section className="sketch-card p-5 sm:p-7 space-y-5">
+      <section className="sketch-card sketch-notebook-page sketch-tape p-5 sm:p-7 space-y-5">
         <div className="space-y-1.5">
-          <span className="text-xs font-mono-note font-semibold" style={{ color: 'var(--pen-blue)' }}>
-            EXPERIENCE & LEADERSHIP · 2007 → 2026
+          <span className="text-sm font-hand font-bold" style={{ color: 'var(--pen-blue)' }}>
+            EXPERIENCE &amp; LEADERSHIP · 2007 → 2026
           </span>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">職涯時間軸與團隊領導力</h1>
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            <span className="sketch-underline">職涯時間軸與團隊領導力</span>
+          </h1>
           <p className="text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
             {experienceContent.timelineSummary}
           </p>
@@ -22,14 +24,7 @@ export function ExperiencePage({ onExternalLinkClick }: ExperiencePageProps) {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           {experienceContent.leadershipHighlights.map((item) => (
-            <div
-              key={item.title}
-              className="rounded-xl border-2 p-4 space-y-1.5"
-              style={{
-                borderColor: 'var(--sketch-border)',
-                backgroundColor: 'var(--paper-card-soft)',
-              }}
-            >
+            <div key={item.title} className="sketch-sticky p-4 space-y-1.5">
               <div className="text-xs font-bold">{item.title}</div>
               <div className="text-sm font-extrabold">
                 <span className="marker-yellow">{item.metric}</span>
@@ -42,13 +37,13 @@ export function ExperiencePage({ onExternalLinkClick }: ExperiencePageProps) {
         </div>
       </section>
 
-      {/* 垂直手繪職涯時間軸 */}
+      {/* 垂直手繪虛線職涯時間軸 */}
       <section className="space-y-4">
         <h2 className="text-xl font-extrabold tracking-tight">
-          <span className="marker-green">完整職涯演進（由近至遠）</span>
+          <span className="marker-green sketch-underline-red">完整職涯演進（由近至遠）</span>
         </h2>
 
-        <div className="relative pl-6 sm:pl-8 space-y-5 before:content-[''] before:absolute before:left-2.5 sm:before:left-3 before:top-3 before:bottom-3 before:w-0.5 before:bg-[var(--sketch-border)]">
+        <div className="relative pl-6 sm:pl-8 space-y-5 before:content-[''] before:absolute before:left-2.5 sm:before:left-3 before:top-3 before:bottom-3 before:border-l-[2.5px] before:border-dashed before:border-[var(--sketch-border)]">
           {experienceContent.roles.map((role, index) => (
             <article key={role.id} className="relative sketch-card p-5 sm:p-6 space-y-3.5">
               {/* 時間軸手繪圓點 */}

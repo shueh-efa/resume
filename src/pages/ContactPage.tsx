@@ -14,12 +14,14 @@ export function ContactPage({ config, theme, onExternalLinkClick }: ContactPageP
 
   return (
     <div className="space-y-6">
-      <section className="sketch-card p-5 sm:p-7 space-y-4">
+      <section className="sketch-card sketch-notebook-page sketch-tape p-5 sm:p-7 space-y-4">
         <div className="space-y-1.5">
-          <span className="text-xs font-mono-note font-semibold" style={{ color: 'var(--pen-blue)' }}>
-            CONTACT & PLATFORMS · 隱私保護直達通道
+          <span className="text-sm font-hand font-bold" style={{ color: 'var(--pen-blue)' }}>
+            CONTACT &amp; PLATFORMS · 隱私保護直達通道
           </span>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">聯絡與外部平台連結</h1>
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            <span className="sketch-underline">聯絡與外部平台連結</span>
+          </h1>
           <p className="text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
             為保護個人隱私，本網站不公開私人手機號碼與 Email 明碼。歡迎透過以下公開平台與人力銀行檢視檔案，或直接填寫下方站內私下留言（即時推播通知本人）。
           </p>
