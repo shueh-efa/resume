@@ -1,0 +1,111 @@
+{
+  "intro": {
+    "headline": "把讀過的書與實戰踩坑，畫成一張能直接行動的圖",
+    "description": "我相信「知道卻不去做，等於不知道」。自 2018 年起連續 8 年以上，維持每讀完一本跨領域書籍或聽完高階管理講座，就以手繪方格筆記或彩色心智圖整理出「重點事實 → 理解分析 → 行動方案」的習慣；也與太太一同參加過全國第一屆心智圖錦標賽，並自 2020 年起連續 6 年以上在團隊內主持技術讀書會與工具內訓。"
+  },
+  "methodSteps": [
+    {
+      "step": "01",
+      "title": "重點事實 (Fact)",
+      "detail": "不照抄全文，只萃取書中或講座裡經得起驗證的核心觀點與關鍵數據。"
+    },
+    {
+      "step": "02",
+      "title": "理解分析 (Insight)",
+      "detail": "用理工與系統架構視角重新對照實務痛點，將抽象經驗法則轉譯為清晰的「如果 A 就做 B（if A then B）」判斷條件。"
+    },
+    {
+      "step": "03",
+      "title": "行動方案 (Action)",
+      "detail": "強制收斂為下一步能在工作、專案治理或團隊內訓中直接執行的具體做法，讓知識真正產生複利。"
+    }
+  ],
+  "handDrawnNotes": [
+    {
+      "id": "kn-ai-first-note",
+      "title": "《AI First 極速實踐課》四欄方格筆記",
+      "source": "陶韻智課程整理｜2026",
+      "image": "/resume/assets/knowledge_ops/ai-first-4col-grid-note.jpg",
+      "alt": "AI First 極速實踐課四欄方格手繪筆記",
+      "tags": ["AI 協作", "四欄方格筆記", "內部轉訓"],
+      "summary": "以四欄方格系統化拆解 3A 提問與收斂流程、讓 AI 反問自己的對話策略，以及用最小可行展示版取代冗長口頭報告，課後同步錄製成團隊內部轉訓影片。",
+      "postUrl": "https://www.facebook.com/permalink.php?story_fbid=pfbid02xxWQ4PkSqrfWEwKCq4J45Ud58Fhmh1gtYSecgE97HTgVFkoepgF8ASZDhTg8D9MMl&id=100064070170484"
+    },
+    {
+      "id": "kn-emba-reverse-div",
+      "title": "EMBA 講座《逆分工：AI 如何重新定義主管與團隊》",
+      "source": "蔡祈岩高階管理講座｜2026",
+      "image": "/resume/assets/knowledge_ops/emba-reverse-division-ai-note.jpg",
+      "alt": "EMBA 逆分工三欄方格管理手繪筆記",
+      "tags": ["組織管理", "三欄方格筆記", "EMBA 講座"],
+      "summary": "手繪「分工紅利 vs 協調成本」交叉曲線，剖析 AI 時代從極度細分工走向「逆分工」與梳子型跨領域人才的組織調整方向。",
+      "postUrl": "https://www.facebook.com/permalink.php?story_fbid=pfbid0kGm291Mr1Tk7Hnz4fsT19vM9QEBbdMGZtjXmA4Mn78wjS96YrScXdT2iGKEpM9hDl&id=100064070170484"
+    },
+    {
+      "id": "kn-10x-reading",
+      "title": "《商業書 10 倍高效閱讀法》彩色手繪心智圖",
+      "source": "羽田康祐著作整理｜2024",
+      "image": "/resume/assets/knowledge_ops/business-book-10x-reading-mindmap.jpg",
+      "alt": "商業書十倍高效閱讀法彩色手繪心智圖",
+      "tags": ["閱讀方法", "彩色心智圖", "邏輯轉譯"],
+      "summary": "視覺化拆解「讀觀點 × 找準則 ＝ 個人能力」的雙遍閱讀法，並結合自身工程師視角，把書中準則轉譯為可跨領域套用的條件決策邏輯。",
+      "postUrl": "https://www.facebook.com/permalink.php?story_fbid=pfbid0zmEwdySUaifd5bbzJu2hLH74CX9NdYSuNLahywfa2VhAaTfCf4vTEmEdRqfF9GXhl&id=100064070170484"
+    },
+    {
+      "id": "kn-mindmap-monopoly",
+      "title": "《你的第 1 本心智圖操作書》大富翁棋盤手繪圖",
+      "source": "心智圖結構化練習｜2025",
+      "image": "/resume/assets/knowledge_ops/mindmap-monopoly-board-note.jpg",
+      "alt": "大富翁棋盤彩色手繪心智圖",
+      "tags": ["視覺化架構", "創意心智圖", "結構化表達"],
+      "summary": "將全書知識架構融合為「大富翁環狀棋盤 ＋ 中央放射心智圖」，練習以高視覺辨識度呈現複雜結構與層次關係。",
+      "postUrl": "https://www.facebook.com/permalink.php?story_fbid=pfbid022zyxQk4jV4aJvKNtF37wTmiDc1rmicoEzwJw3AbXURVhcTPnGfWCcdcheJNSdrT4l&id=100064070170484"
+    }
+  ],
+  "techSharing": [
+    {
+      "id": "unity-2d-opt",
+      "category": "引擎效能調優",
+      "title": "《Unity 手機 2D 優化》專題內訓與技術筆記",
+      "summary": "涵蓋美術圖匯入自動檢查（AssetPostprocessor）、UGUI 關閉視窗效能實測（Canvas.enabled 優於 SetActive）、行動端實體記憶體監控、Shader 數量控管與按需降頻渲染（OnDemandRendering）省電實務。",
+      "links": [
+        { "label": "YouTube 專題影片", "url": "https://youtu.be/3ublch49-hs" },
+        { "label": "HackMD 技術講義", "url": "https://hackmd.io/@voxar/SyujKyIPkx" }
+      ]
+    },
+    {
+      "id": "effective-csharp-oop",
+      "category": "程式設計與架構觀念",
+      "title": "《Effective C#》與《程式設計範式與 OOP 的思考術》",
+      "summary": "整理 C# 常見轉型耗能（Boxing / Unboxing）與記憶體垃圾陷阱，並以白話剖析控制反轉（IoC）、八大程式設計流派與里氏代換原則（LSP），強化團隊物件導向與抽象設計功底。",
+      "links": [
+        { "label": "Effective C# 影片", "url": "https://youtu.be/OPfI0WudYY8" },
+        { "label": "OOP 範式影片", "url": "https://youtu.be/ZEyT9wtXN0Q" },
+        { "label": "HackMD 上篇講義", "url": "https://hackmd.io/@voxar/HJ2CBjfap" },
+        { "label": "HackMD 下篇講義", "url": "https://hackmd.io/@voxar/ryAed8TjC" }
+      ]
+    },
+    {
+      "id": "refactoring-study-group",
+      "category": "重構與測試保護網",
+      "title": "《大話重構》系列技術讀書會",
+      "summary": "帶領團隊練習為舊程式碼補上測試保護網、拆解肥大函式與超大類別，並實作職責驅動設計（RDD）、測試驅動開發（TDD）與領域模型分析法。",
+      "links": [
+        { "label": "YouTube 系列清單", "url": "https://www.youtube.com/playlist?list=PLDE-E73wU5urgMZvpCEUhbvYvq1-n1Z0Z" },
+        { "label": "HackMD 總綱筆記", "url": "https://hackmd.io/@voxar/H1U0Y2T13" }
+      ]
+    },
+    {
+      "id": "git-agile-ai-first",
+      "category": "跨職能協作與 AI 轉訓",
+      "title": "跨部門 Git Rebase 進版規範、敏捷實戰與 AI First 內部轉訓",
+      "summary": "制定涵蓋程式、企劃與美術的 Git 分支權限與 Rebase 進版紀律，錄製 TortoiseGit 與敏捷開發實務教學，並將外部 AI First 課程整理轉訓回饋團隊。",
+      "links": [
+        { "label": "TortoiseGit 實戰教學", "url": "https://youtu.be/xlnkLvkwU2w" },
+        { "label": "Client Git 規範筆記", "url": "https://hackmd.io/@voxar/HkWfOanCq" },
+        { "label": "敏捷開發系列清單", "url": "https://www.youtube.com/playlist?list=PLDE-E73wU5urF_vDdVzg78xCXJMul-9-x" },
+        { "label": "AI First 內部轉訓影片", "url": "https://youtu.be/63T8EBtnGDA" }
+      ]
+    }
+  ]
+}

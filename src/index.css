@@ -51,7 +51,7 @@
     margin: 0;
     min-height: 100vh;
     background-color: var(--paper-bg);
-    /* 5mm 方格筆記紙底紋（每 5 格一組微深主格線） */
+    /* 純 CSS 5mm 方格筆記紙底紋（零圖片流量、每 5 格一組微深主格線） */
     background-image:
       linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
       linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
@@ -113,4 +113,42 @@
   border-radius: 4px;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
+}
+
+/* ==========================================================================
+   專用 A4 白底黑字列印樣式（@media print）
+   ========================================================================== */
+.print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm 14mm;
+  }
+
+  html,
+  body,
+  .dark,
+  .dark body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #111827 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
 }

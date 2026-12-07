@@ -25,6 +25,7 @@ function generateSessionId(): string {
  * 掛載於 App 的訪客行為追蹤 Hook：
  * - 自動於 localhost 本機預覽停用，防污染正式統計
  * - 監聽 Page Visibility API 與使用者互動事件（滑鼠、滾輪、鍵盤、觸控）
+ * - 支援 5 大分頁停留、外部連結、職缺篩選、專案第 2/3 層展開、PDF 列印事件追蹤
  * - 關頁時透過 navigator.sendBeacon 送出至 Cloudflare Workers POST /api/track
  */
 export function useAnalyticsTracker(config: SiteConfig, activePage: string) {
@@ -106,5 +107,33 @@ export function useAnalyticsTracker(config: SiteConfig, activePage: string) {
     engineRef.current?.recordClick('external_link', linkId, Date.now());
   }, []);
 
-  return { trackExternalLinkClick };
+  const trackFilterClick = useCallback((filterId: string) => {
+    engineRef.current?.recordClick('filter_click', filterId, Date.now());
+  }, []);
+
+  const trackCardOpen = useCallback(
+    (level: 'project_expand' | 'project_tech_expand', projectId: string) => {
+      engineRef.current?.openCard(level, projectId, Date.now());
+    },
+    [],
+  );
+
+  const trackCardClose = useCallback(
+    (level: 'project_expand' | 'project_tech_expand', projectId: string) => {
+      engineRef.current?.closeCard(level, projectId, Date.now());
+    },
+    [],
+  );
+
+  const trackPrintClick = useCallback(() => {
+    engineRef.current?.recordClick('pdf_print', 'a4_resume', Date.now());
+  }, []);
+
+  return {
+    trackExternalLinkClick,
+    trackFilterClick,
+    trackCardOpen,
+    trackCardClose,
+    trackPrintClick,
+  };
 }

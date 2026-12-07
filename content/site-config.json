@@ -1,25 +1,25 @@
 {
   "maintenanceMode": true,
-  "version": "v0.2",
+  "version": "v1.0",
   "api": {
     "baseUrl": "https://shueh-efa-resume-api.shueh-efa.workers.dev",
     "turnstileSiteKey": "0x4AAAAAAGdxA7fau52t4XAi"
   },
   "site": {
     "title": "薛威明 (eFa)｜個人履歷與工程作品集",
-    "description": "15+ 年軟體與遊戲研發歷練（含 9+ 年技術團隊帶領經驗），專注即時系統架構、前端效能最佳化與 AI 輔助研發流程。",
+    "description": "15+ 年軟體與遊戲研發歷練（含 7+ 年技術團隊帶領經驗），專注底層架構、研發工具自動化、專案範圍取捨與雙 AI 協作研發流程。",
     "ownerNameZh": "薛威明",
     "ownerNameEn": "Wei-Ming Hsueh",
     "ownerAlias": "eFa",
-    "headline": "AI 協作技術主管 / 資深前端與系統架構師",
-    "subHeadline": "15+ 年軟體與遊戲研發歷練（含 9+ 年團隊帶領）｜專注即時系統架構、前端效能最佳化與雙 AI 協作研發流程"
+    "headline": "遊戲主程式 / 技術主管 / 專案與系統架構師",
+    "subHeadline": "15+ 年軟體與遊戲研發歷練（含 7+ 年團隊帶領）｜專注底層架構、研發工具自動化與雙 AI 協作研發流程"
   },
   "maintenance": {
     "badge": "履歷網站建置更新中",
     "title": "正在整理工程架構圖與實戰案例筆記",
     "description": "本網站為個人履歷本體，目前正分階段建置專案實戰庫、架構圖解與互動閱讀體驗。維護期間您仍可透過下方公開平台查看技術紀錄，或直接填寫站內私下留言與我聯繫。",
-    "nextMilestoneHint": "即將開放：5 大完整分頁、專案三層漸進式展開與白底黑字 A4 PDF 匯出",
-    "updatedAt": "2026-12-03"
+    "nextMilestoneHint": "v1.0 首波精華版已完成整備，確認後即可於雲端一鍵正式開站",
+    "updatedAt": "2026-12-07"
   },
   "externalLinks": [
     {
