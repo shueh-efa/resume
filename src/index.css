@@ -3,56 +3,73 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ==========================================================================
-   方案 F（7 分黃金平衡版）：資深工程師的手繪方格筆記與麥克筆風
-   保留：5mm 方格紙、有機代針筆線框、淡雅斜線陰影、麥克筆高光、手繪細底線
-   收斂：去除過度貼紙／歪斜／三色便利貼，維持高階主管閱讀的沉穩質感
+   方案 F（精準調校版）：單色系沉穩手繪方格筆記本
+   1. 恢復強烈紙張堆疊邊緣線條 ＋ 斜線手繪陰影（零花俏多色）
+   2. 保留手繪微斜便條紙造型，但全站統一溫潤單一色系
+   3. 暗色模式收斂貼紙與螢光筆飽和度，柔和霧面不突兀
+   4. 根字級放大至 17px–18px＋寬鬆行高，對老花眼與長者閱讀極度友善
    ========================================================================== */
 :root {
-  --paper-bg: #fbf9f2;
-  --paper-card: #fffefb;
-  --paper-card-soft: #f6f2e7;
-  --tape-bg: rgba(240, 218, 140, 0.42);
-  --grid-line: rgba(130, 150, 178, 0.2);
-  --grid-line-major: rgba(98, 120, 152, 0.24);
-  --margin-red: rgba(220, 38, 38, 0.22);
-  --ink-primary: #1f2328;
-  --ink-secondary: #434e5e;
-  --ink-muted: #647182;
-  --sketch-border: #24292f;
-  --sketch-hatch: rgba(36, 41, 47, 0.18);
-  --sketch-shadow: rgba(36, 41, 47, 0.85);
-  --marker-yellow: rgba(255, 233, 102, 0.68);
-  --marker-green: rgba(134, 239, 172, 0.52);
-  --pen-blue: #1d4ed8;
-  --pen-red: #dc2626;
+  --paper-bg: #faf7ef;
+  --paper-card: #fffefa;
+  --paper-card-soft: #f5f0e2;
+  /* 單一溫潤便條紙色系（不再三色混搭） */
+  --sticky-bg: #f6efd9;
+  --tape-bg: rgba(215, 198, 152, 0.42);
+  --grid-line: rgba(130, 148, 174, 0.2);
+  --grid-line-major: rgba(98, 118, 148, 0.25);
+  --margin-red: rgba(185, 70, 70, 0.22);
+  --ink-primary: #1c2026;
+  --ink-secondary: #374151;
+  --ink-muted: #556274;
+  --sketch-border: #20252c;
+  --sketch-hatch: rgba(32, 37, 44, 0.26);
+  --sketch-shadow: #20252c;
+  /* 節制雙色麥克筆：柔和暖黃 ＋ 淡雅灰綠（低飽和耐看） */
+  --marker-yellow: rgba(247, 224, 118, 0.62);
+  --marker-green: rgba(167, 226, 188, 0.52);
+  --pen-blue: #2452a6;
+  --pen-red: #b93838;
 }
 
 .dark {
-  --paper-bg: #171a1e;
-  --paper-card: #1f242b;
-  --paper-card-soft: #262c35;
-  --tape-bg: rgba(234, 179, 8, 0.18);
-  --grid-line: rgba(148, 163, 184, 0.09);
-  --grid-line-major: rgba(148, 163, 184, 0.15);
-  --margin-red: rgba(248, 113, 113, 0.2);
+  --paper-bg: #16191d;
+  --paper-card: #1e232a;
+  --paper-card-soft: #252b34;
+  /* 暗色模式便條紙與紙膠帶：沉穩石板同色系，不跳色突兀 */
+  --sticky-bg: #272d36;
+  --tape-bg: rgba(190, 203, 220, 0.12);
+  --grid-line: rgba(148, 163, 184, 0.08);
+  --grid-line-major: rgba(148, 163, 184, 0.14);
+  --margin-red: rgba(203, 140, 140, 0.2);
   --ink-primary: #f1f5f9;
-  --ink-secondary: #cbd5e1;
-  --ink-muted: #94a3b8;
-  --sketch-border: #cfd9e6;
-  --sketch-hatch: rgba(207, 217, 230, 0.16);
-  --sketch-shadow: rgba(0, 0, 0, 0.65);
-  --marker-yellow: rgba(234, 179, 8, 0.28);
-  --marker-green: rgba(34, 197, 94, 0.24);
-  --pen-blue: #60a5fa;
-  --pen-red: #f87171;
+  --ink-secondary: #d4dde8;
+  --ink-muted: #9aa7b8;
+  --sketch-border: #bac6d6;
+  --sketch-hatch: rgba(186, 198, 214, 0.2);
+  --sketch-shadow: rgba(0, 0, 0, 0.72);
+  /* 暗色模式螢光筆：極低飽和霧面暗金與霧松灰綠，柔和不刺眼 */
+  --marker-yellow: rgba(212, 182, 108, 0.18);
+  --marker-green: rgba(124, 184, 152, 0.18);
+  --pen-blue: #8cb4f5;
+  --pen-red: #e08a8a;
 }
 
 @layer base {
   html {
     font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, sans-serif;
+    /* 放大全站基準字級，大幅提升老花眼與長者閱讀舒適度 */
+    font-size: 17px;
+    line-height: 1.7;
     color: var(--ink-primary);
     background-color: var(--paper-bg);
     -webkit-font-smoothing: antialiased;
+  }
+
+  @media (min-width: 640px) {
+    html {
+      font-size: 18px;
+    }
   }
 
   body {
@@ -80,34 +97,35 @@
 }
 
 /* ==========================================================================
-   手繪代針筆有機線框 ＋ 低調細緻斜線陰影（Cross-hatch Shadow）
+   強烈紙張堆疊手繪線框 ＋ 45° 代針筆斜線陰影（保留原版紙張疊層邊緣感）
    ========================================================================== */
 .sketch-card {
   position: relative;
   background-color: var(--paper-card);
-  border: 1.9px solid var(--sketch-border);
-  border-radius: 18px 14px 20px 13px / 14px 19px 13px 17px;
-  box-shadow: 3px 3px 0 -0.5px var(--paper-bg), 3px 3px 0 0.8px var(--sketch-border);
-  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.2s ease;
+  border: 2.2px solid var(--sketch-border);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  /* 雙層紙張錯位堆疊邊緣線條 */
+  box-shadow: 5px 5px 0 -1px var(--paper-bg), 5px 5px 0 1px var(--sketch-border);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.2s ease;
 }
 
 .sketch-card::after {
   content: '';
   position: absolute;
-  inset: 5px -5px -5px 5px;
-  border-radius: 18px 14px 20px 13px / 14px 19px 13px 17px;
+  inset: 7px -8px -8px 7px;
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
   background-image: repeating-linear-gradient(
     -45deg,
     var(--sketch-hatch) 0px,
-    var(--sketch-hatch) 1.2px,
-    transparent 1.2px,
+    var(--sketch-hatch) 1.4px,
+    transparent 1.4px,
     transparent 5.5px
   );
   z-index: -1;
   pointer-events: none;
 }
 
-/* 筆記本左側細紅邊線（克制不花俏，僅用於每頁頁首主卡） */
+/* 筆記本左側細紅邊線（僅用於每頁頁首主卡） */
 .sketch-notebook-page {
   padding-left: 1.65rem;
   background-image: linear-gradient(
@@ -121,7 +139,7 @@
 
 @media (min-width: 640px) {
   .sketch-notebook-page {
-    padding-left: 2.4rem;
+    padding-left: 2.45rem;
     background-image: linear-gradient(
       to right,
       transparent 24px,
@@ -132,7 +150,7 @@
   }
 }
 
-/* 淡雅紙膠帶（僅用於手繪筆記原圖卡片，不濫用） */
+/* 淡雅半透明紙膠帶（僅用於手繪筆記原圖卡片，色調低調一致） */
 .sketch-tape {
   position: relative;
 }
@@ -140,14 +158,14 @@
 .sketch-tape::before {
   content: '';
   position: absolute;
-  top: -9px;
+  top: -10px;
   left: 50%;
-  width: 72px;
-  height: 17px;
-  transform: translateX(-50%) rotate(-1.5deg);
+  width: 78px;
+  height: 18px;
+  transform: translateX(-50%) rotate(-1.6deg);
   background-color: var(--tape-bg);
-  border-left: 1.5px dotted rgba(120, 100, 40, 0.28);
-  border-right: 1.5px dotted rgba(120, 100, 40, 0.28);
+  border-left: 1.5px dotted rgba(120, 120, 120, 0.3);
+  border-right: 1.5px dotted rgba(120, 120, 120, 0.3);
   pointer-events: none;
   z-index: 2;
 }
@@ -155,46 +173,61 @@
 .sketch-card-interactive {
   position: relative;
   background-color: var(--paper-card);
-  border: 1.85px solid var(--sketch-border);
-  border-radius: 14px 11px 16px 12px / 12px 15px 11px 14px;
-  box-shadow: 2.5px 2.5px 0 var(--sketch-shadow);
-  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
+  border: 2px solid var(--sketch-border);
+  border-radius: 185px 14px 195px 14px / 14px 195px 14px 185px;
+  box-shadow: 3.5px 3.5px 0 -0.5px var(--paper-bg), 3.5px 3.5px 0 1px var(--sketch-border);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.2s ease;
 }
 
 .sketch-card-interactive:hover {
-  transform: translate(-1.5px, -1.5px);
-  box-shadow: 4px 4px 0 var(--sketch-shadow);
+  transform: translate(-2px, -2px);
+  box-shadow: 5.5px 5.5px 0 -0.5px var(--paper-bg), 5.5px 5.5px 0 1px var(--sketch-border);
 }
 
 .sketch-card-interactive:active {
   transform: translate(1px, 1px);
-  box-shadow: 1px 1px 0 var(--sketch-shadow);
+  box-shadow: 1.5px 1.5px 0 var(--sketch-border);
 }
 
-/* 沉穩手繪筆記小卡（不歪斜、統一暖紙底色、有機細邊框） */
+/* 手繪便條紙（保留微傾紙感與折疊邊緣，但全站統一單一溫潤色系不花俏） */
 .sketch-sticky {
-  border: 1.6px solid var(--sketch-border);
-  border-radius: 12px 10px 14px 11px / 11px 13px 10px 12px;
-  background-color: var(--paper-card-soft);
-  box-shadow: 2px 2px 0 var(--sketch-hatch);
+  border: 1.8px solid var(--sketch-border);
+  border-radius: 14px 22px 15px 19px / 18px 13px 20px 14px;
+  background-color: var(--sticky-bg);
+  box-shadow: 3px 3px 0 -0.5px var(--paper-bg), 3px 3px 0 0.8px var(--sketch-hatch);
+  transform: rotate(-0.45deg);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.2s ease;
+}
+
+.sketch-sticky:nth-child(even) {
+  transform: rotate(0.45deg);
+}
+
+.sketch-sticky:hover {
+  transform: rotate(0deg) translateY(-1.5px);
+  box-shadow: 4px 4px 0 -0.5px var(--paper-bg), 4px 4px 0 0.8px var(--sketch-border);
 }
 
 .sketch-pill {
-  border: 1.65px solid var(--sketch-border);
-  border-radius: 999px 920px 960px 910px / 910px 960px 920px 999px;
+  border: 1.75px solid var(--sketch-border);
+  border-radius: 255px 25px 225px 25px / 25px 225px 25px 255px;
 }
 
-/* 精緻原子筆手畫微彎底線（僅用於主標題，不與麥克筆重疊） */
+/* 精緻手繪微彎底線（單一墨色系，僅用於頁首主標題） */
 .sketch-underline {
   display: inline-block;
-  padding-bottom: 4px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='5' viewBox='0 0 28 5'%3E%3Cpath d='M0 3.2 Q7 1.2 14 2.8 T28 2.8' fill='none' stroke='%232563eb' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+  padding-bottom: 5px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='5' viewBox='0 0 28 5'%3E%3Cpath d='M0 3.2 Q7 1.2 14 2.8 T28 2.8' fill='none' stroke='%232452a6' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E");
   background-repeat: repeat-x;
   background-position: left bottom;
   background-size: 28px 5px;
 }
 
-/* 螢光麥克筆刷底高光 */
+.dark .sketch-underline {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='5' viewBox='0 0 28 5'%3E%3Cpath d='M0 3.2 Q7 1.2 14 2.8 T28 2.8' fill='none' stroke='%238cb4f5' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* 柔和麥克筆刷底高光（暗色模式下自動切換為低飽和霧面高光） */
 .marker-yellow {
   background: linear-gradient(
     102deg,
@@ -240,6 +273,8 @@
   body,
   .dark,
   .dark body {
+    font-size: 14px !important;
+    line-height: 1.5 !important;
     background: #ffffff !important;
     background-image: none !important;
     color: #111827 !important;
