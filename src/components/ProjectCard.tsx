@@ -294,6 +294,7 @@ export function ProjectCard({
               caption={project.mermaidDiagram.caption}
               code={project.mermaidDiagram.code}
               theme={theme}
+              onOpenZoom={onOpenLightbox}
             />
           )}
 

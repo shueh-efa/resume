@@ -87,9 +87,9 @@ export function ProjectsPage({
 
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono-note pt-1 border-t border-dashed" style={{ borderColor: 'var(--grid-line-major)', color: 'var(--ink-muted)' }}>
           <span>
-            目前顯示 <strong style={{ color: 'var(--ink-primary)' }}>{visibleProjects.length}</strong> 件首波主打代表作
+            目前顯示 <strong style={{ color: 'var(--ink-primary)' }}>{visibleProjects.length}</strong> / {allProjects.length} 件實戰專案
           </span>
-          <span>完整 11 件作品庫將於下一階段持續分批補齊</span>
+          <span>點擊專案展開詳情，點擊流程圖可開啟放大鏡縮放檢視</span>
         </div>
       </section>
 
