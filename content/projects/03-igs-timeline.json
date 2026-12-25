@@ -1,13 +1,13 @@
 {
   "id": "igs-timeline",
-  "order": 3,
+  "order": 6,
   "featured": true,
   "company": "鈊象電子股份有限公司 (IGS)",
   "productType": "2012 年自製跨部門 Unity / NGUI 視覺化動畫編輯器（早於 Unity 官方 Timeline）",
   "title": "鈊象電子跨部門 NGUI 時間軸動畫編輯器",
   "period": "2012 年開發並跨研發組別推廣",
   "status": "成功推廣至多個商業研發組別長期使用",
-  "role": "主導開發者與跨部門技術推廣者",
+  "role": "個人獨立經手開發與跨部門推廣者",
   "categories": ["ai-tooling", "architecture", "simulation"],
   "techStack": ["Unity Editor Scripting", "C#", "NGUI", "時間軸關鍵影格系統", "獨立預覽沙盒"],
   "impactBadges": [
@@ -25,7 +25,7 @@
     ],
     "coreHighlights": [
       "免進主迴圈的獨立預覽架構：在 Unity 編輯器模式（Edit Mode）下直接驅動 NGUI 節點的位置、縮放、旋轉、透明度與材質屬性，無需啟動遊戲主流程或載入後端資料即可逐格檢視。",
-      "模擬 Flash 時間軸操作心智：針對美術人員最熟悉的關鍵影格（Keyframe）、曲線插值與多軌道並排介面設計，大幅降低非工程背景同仁的學習門檻。",
+      "模擬 Flash 時間軸操作習慣：針對美術人員最熟悉的關鍵影格（Keyframe）、曲線插值與多軌道並排介面設計，大幅降低非工程背景同仁的學習門檻。",
       "資料與邏輯解耦：時間軸輸出為結構化設定資料，執行期由輕量播放器統一解讀，同時支援插入音效與事件觸發點，減少零碎的一次性演出程式碼。"
     ]
   },

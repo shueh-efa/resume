@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ExternalArrowIcon, PlatformIcon, SketchPenDoodle } from '../components/SketchIcons';
-import { featuredProjects, profileContent } from '../data/contentLoader';
+import { featuredProjects, profileContent, tenureSummary } from '../data/contentLoader';
 import type { RouteKey } from '../types/content';
 import type { SiteConfig } from '../types/siteConfig';
 
@@ -73,7 +73,7 @@ export function HomePage({ config, onNavigate, onExternalLinkClick }: HomePagePr
             onClick={() => onNavigate('experience')}
             className="sketch-card-interactive px-4 py-2.5 text-sm font-semibold cursor-pointer"
           >
-            2007–2026 職涯時間軸
+            2007–{tenureSummary.activeEndYear} 職涯時間軸
           </button>
           <button
             type="button"

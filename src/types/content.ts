@@ -103,6 +103,16 @@ export interface ExperienceRole {
   id: string;
   period: string;
   duration: string;
+  /** 起算年月（格式 YYYY-MM），供在職年資與管理年資自動計算 */
+  startDate: string;
+  /** 結束年月（格式 YYYY-MM）；若仍在職則設為 null，系統自動取造訪當天年月計算 */
+  endDate: string | null;
+  /** 是否為目前在職中之職務 */
+  isCurrent: boolean;
+  /** 此職務是否擔任團隊管理職（帶人角色） */
+  isManagement: boolean;
+  /** 若於任職中段才開始帶隊（例如鈊象後期專案），可單獨指定管理起算年月（YYYY-MM） */
+  managementStartDate?: string;
   company: string;
   title: string;
   location: string;

@@ -1,0 +1,56 @@
+{
+  "id": "valley-of-heroes",
+  "order": 5,
+  "featured": false,
+  "company": "掌中乾坤網路科技股份有限公司 (IGG)",
+  "productType": "多人即時對戰 MOBA 競技手遊（Unity 3D）",
+  "title": "《Valley of Heroes》MOBA 網格空間分區碰撞最佳化與物件池",
+  "period": "2018/07 – 2020/02",
+  "status": "商業專案研發實績（碰撞最佳化與前端戰鬥 UI）",
+  "role": "Unity 客戶端軟體工程師",
+  "categories": ["architecture", "simulation"],
+  "techStack": [
+    "Unity 3D",
+    "C#",
+    "Spatial Hashing 網格空間分區",
+    "圓形／扇形幾何碰撞",
+    "物件池 (Object Pool)",
+    "Zero-Alloc 記憶體控管"
+  ],
+  "impactBadges": [
+    { "label": "團戰效能（Unity 編輯器量測）", "before": "多人團戰最低掉至個位數 FPS", "after": "穩定提升至 60 FPS 以上" },
+    { "label": "碰撞檢查演算法", "before": "Unity 預設物理射線全場耗能", "after": "Spatial Hashing 僅查周圍鄰格" }
+  ],
+  "layer1Summary": "在多人即時對戰 MOBA 手遊既有的幀同步架構下，負責其中的物理碰撞最佳化與前端戰鬥 UI。捨棄高耗能的 Unity 預設物理射線，改以網格空間分區碰撞檢查（Spatial Hashing）搭配物件池，在 Unity 編輯器量測下將團戰從最低個位數 FPS 提升至 60 FPS 以上。",
+  "layer2": {
+    "painPoint": "多人即時對戰（MOBA）在團戰爆發時，數十個角色、技能彈道與範圍判定同時湧現；原本仰賴 Unity 預設物理射線進行碰撞檢查，加上高頻生成物件產生的記憶體垃圾（GC），導致團戰畫面在 Unity 編輯器中最低掉到個位數 FPS，嚴重影響操作手感與同步穩定度。",
+    "comparisons": [
+      { "item": "角色與技能碰撞判定", "before": "呼叫 Unity 預設物理引擎射線檢查，負荷過重", "after": "自研網格空間分區（Spatial Hashing）＋ 輕量圓形／扇形幾何計算" },
+      { "item": "團戰高頻物件配置", "before": "頻繁配置與回收引發 GC 卡頓", "after": "物件池重複使用物件與零額外配置資料容器" },
+      { "item": "團戰畫面流暢度", "before": "Unity 編輯器量測最低個位數 FPS", "after": "Unity 編輯器量測穩定維持 60 FPS 以上" }
+    ],
+    "coreHighlights": [
+      "物理碰撞與前端戰鬥介面負責：在專案既有的多人連線幀同步架構下，負責維護前後端一致的碰撞判定邏輯與前端戰鬥介面。",
+      "網格空間分區演算法（Spatial Hashing）：將戰場地圖切分為均勻的二維棋盤格，移動物件時同步更新所在格位；施放技能或檢查碰撞時，只撈取角色周圍鄰近格位內的目標進行輕量數學距離與角度比對，取代昂貴的全場物理射線。",
+      "物件池與記憶體垃圾控管：針對技能特效、彈道與高頻戰鬥物件全面導入物件池重複利用，減少團戰期間頻繁配置記憶體所造成的垃圾回收停頓。"
+    ]
+  },
+  "layer3": {
+    "architectureNotes": [
+      {
+        "title": "為何 MOBA 幀同步不適合直接套用 Unity 預設物理引擎？",
+        "detail": "Unity 內建物理引擎面向通用 3D 剛體模擬，開銷高且不同硬體架構的浮點數運算差異容易破壞幀同步的跨端一致性。MOBA 遊戲的核心判定大多集中在二維平面上的圓形、扇形與線段交集，改用自行掌控的網格分區（Spatial Hashing）搭配純數學幾何公式，既大幅降低運算量，也能讓前後端與不同裝置算出一致的命中結果。"
+      },
+      {
+        "title": "空間換時間：棋盤格尺寸選擇的實務權衡",
+        "detail": "網格空間分區的格子切得太細，角色移動時會頻繁跨格更新索引、單一大型技能也得查太多格；切得太粗，則會退化成全場暴力比對。實務上會依據多數英雄碰撞半徑與常見技能範圍挑選合適格距，使大多數查詢只需檢查角色所在格與周圍八鄰格（九宮格）即可收斂。"
+      }
+    ]
+  },
+  "mermaidDiagram": {
+    "title": "MOBA 碰撞最佳化：預設物理射線 vs Spatial Hashing 網格分區",
+    "caption": "把戰場切成棋盤格、只檢查角色周圍鄰格目標並搭配物件池，在編輯器量測下將團戰由個位數推升至 60+ FPS。",
+    "code": "flowchart LR\n  subgraph Before[\"舊寫法：預設物理射線（個位數 FPS）\"]\n    B1[\"團戰多角色同時放技能\"] --> B2[\"呼叫 Unity 物理引擎全場射線與碰撞\"]\n    B2 --> B3[\"高 CPU 負荷 ＋ 頻繁 GC 卡頓\"]\n  end\n  subgraph After[\"新寫法：Spatial Hashing ＋ 物件池（60+ FPS）\"]\n    A1[\"角色移動更新所在棋盤格索引\"] --> A2[\"技能判定僅撈取周圍九宮格敵人\"]\n    A2 --> A3[\"輕量圓形／扇形幾何計算 ＋ 物件池複用\"]\n  end"
+  },
+  "externalLinks": []
+}

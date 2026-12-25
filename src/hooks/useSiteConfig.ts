@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import localConfigRaw from '../../content/site-config.json';
+import { tenureSummary } from '../data/contentLoader';
 import type { RemoteSiteConfigResponse, SiteConfig } from '../types/siteConfig';
 import { mergeRemoteSiteConfig } from '../utils/mergeSiteConfig';
+import { hydrateSiteConfigWithTenure } from '../utils/tenureCalculator';
 
-const localConfig = localConfigRaw as SiteConfig;
+const localConfig = hydrateSiteConfigWithTenure(localConfigRaw as SiteConfig, tenureSummary);
 const CACHE_KEY = 'resume-remote-site-config-v1';
 
 function readCachedRemote(): RemoteSiteConfigResponse | null {

@@ -9,6 +9,11 @@ import {
 } from '../../data/contentLoader';
 import { ResumeAnalyticsEngine } from '../analyticsTracker';
 import { buildRouteUrl, parseRouteFromPathname } from '../router';
+import {
+  calculateTenureSummary,
+  formatActiveRoleDuration,
+  hydrateProfileWithTenure,
+} from '../tenureCalculator';
 
 describe('M3 五大分頁路由與網址解析', () => {
   it('能正確解析 /resume/ 與四個子路由並容錯結尾斜線', () => {
@@ -30,9 +35,10 @@ describe('M3 五大分頁路由與網址解析', () => {
   });
 });
 
-describe('M3 首波精華內容與職缺視角篩選', () => {
-  it('首波 3 件主打代表作皆完整載入並具三層結構與 Mermaid 圖表', () => {
-    expect(allProjects.length).toBeGreaterThanOrEqual(3);
+describe('M3 / M4 完整 11 件專案內容與職缺視角篩選', () => {
+  it('完整 11 件專案皆載入、排序 1..11 無重號，並具三層結構與 Mermaid 圖表', () => {
+    expect(allProjects).toHaveLength(11);
+    expect(allProjects.map((p) => p.order)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
     expect(featuredProjects.map((p) => p.id)).toEqual(['project-s', 'dcs', 'igs-timeline']);
 
     for (const project of allProjects) {
@@ -109,5 +115,64 @@ describe('M3 追蹤引擎互動事件整合驗證', () => {
       );
       expect(payload.interactions.find((i) => i.targetId === 'project-s')).toBeUndefined();
     }
+  });
+});
+
+describe('M4 在職與管理年資依當天日期自動判定計算', () => {
+  it('最新一筆在職且為管理人時，依當天日期自動累加管理年資與在職期間，跨公司同月份自動去重', () => {
+    // 2026-12-21：鈊象後期(2013-10..2015-03 = 18) + 費米(2015-04..2016-06 = 15) + 無限連結(2020-04..2026-12 = 81) = 114 個月 => 9+ 年
+    const dec2026 = new Date('2026-12-21T10:00:00+08:00');
+    const summary2026 = calculateTenureSummary(experienceContent.roles, dec2026);
+    expect(summary2026.latestIsActiveManager).toBe(true);
+    expect(summary2026.managementMonths).toBe(114);
+    expect(summary2026.managementYears).toBe(9);
+    expect(summary2026.activeEndYear).toBe(2026);
+    expect(formatActiveRoleDuration(experienceContent.roles[0], dec2026)).toBe('6+ 年');
+
+    // 推進至 2027-06-15：自動滿 120 個月升級為 10+ 年，無限連結在職亦自動升為 7+ 年，時間軸終點變 2027
+    const jun2027 = new Date('2027-06-15T10:00:00+08:00');
+    const summary2027 = calculateTenureSummary(experienceContent.roles, jun2027);
+    expect(summary2027.managementMonths).toBe(120);
+    expect(summary2027.managementYears).toBe(10);
+    expect(summary2027.activeEndYear).toBe(2027);
+    expect(formatActiveRoleDuration(experienceContent.roles[0], jun2027)).toBe('7+ 年');
+
+    const hydrated = hydrateProfileWithTenure(
+      {
+        ...profileContent,
+        quickFacts: [{ label: '帶隊經歷', value: '{{managementYears}}+ 年團隊管理' }],
+      },
+      summary2027,
+    );
+    expect(hydrated.quickFacts[0].value).toBe('10+ 年團隊管理');
+  });
+
+  it('若未來最新一筆在職履歷非管理職（isManagement = false），管理年資自動停在歷史管理月數不誤加', () => {
+    const rolesWithIcLatest = [
+      {
+        ...experienceContent.roles[0],
+        id: 'future-ic-role',
+        startDate: '2027-01',
+        endDate: null,
+        isCurrent: true,
+        isManagement: false,
+      },
+      {
+        ...experienceContent.roles[0],
+        endDate: '2026-12',
+        isCurrent: false,
+        isManagement: true,
+      },
+      ...experienceContent.roles.slice(1),
+    ];
+
+    const summary2029 = calculateTenureSummary(
+      rolesWithIcLatest,
+      new Date('2029-10-01T10:00:00+08:00'),
+    );
+    expect(summary2029.latestIsActiveManager).toBe(false);
+    expect(summary2029.managementMonths).toBe(114);
+    expect(summary2029.managementYears).toBe(9);
+    expect(summary2029.activeEndYear).toBe(2029);
   });
 });

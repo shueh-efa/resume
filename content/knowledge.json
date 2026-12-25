@@ -98,8 +98,8 @@
     {
       "id": "git-agile-ai-first",
       "category": "跨職能協作與 AI 轉訓",
-      "title": "跨部門 Git Rebase 進版規範、敏捷實戰與 AI First 內部轉訓",
-      "summary": "制定涵蓋程式、企劃與美術的 Git 分支權限與 Rebase 進版紀律，錄製 TortoiseGit 與敏捷開發實務教學，並將外部 AI First 課程整理轉訓回饋團隊。",
+      "title": "跨部門 Git 進版規範、敏捷實戰與 AI First 內部轉訓",
+      "summary": "於《達卡拉物語》上線前制定涵蓋程式、企劃與美術的 Git 分支權限與進版規範（針對版控觀念較弱的企劃與美術採簡化流程），錄製 TortoiseGit 與敏捷開發實務教學，並將外部 AI First 課程整理轉訓回饋團隊。",
       "links": [
         { "label": "TortoiseGit 實戰教學", "url": "https://youtu.be/xlnkLvkwU2w" },
         { "label": "Client Git 規範筆記", "url": "https://hackmd.io/@voxar/HkWfOanCq" },

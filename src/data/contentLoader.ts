@@ -8,15 +8,29 @@ import type {
   ProjectCategory,
   ProjectItem,
 } from '../types/content';
+import {
+  calculateTenureSummary,
+  hydrateExperienceWithTenure,
+  hydrateProfileWithTenure,
+} from '../utils/tenureCalculator';
 
-// 自動載入 content/projects/*.json，日後 M4 補入剩餘 8 件專案無需更動程式碼
+// 自動載入 content/projects/*.json，新增或調整專案檔無需更動程式碼
 const projectModules = import.meta.glob<{ default: ProjectItem }>(
   '../../content/projects/*.json',
   { eager: true },
 );
 
-export const profileContent = profileRaw as ProfileContent;
-export const experienceContent = experienceRaw as ExperienceContent;
+const rawExperience = experienceRaw as ExperienceContent;
+const rawProfile = profileRaw as ProfileContent;
+
+// 依據在職狀態與是否擔任管理人，以造訪當天台灣日期動態計算最新管理年資與時間軸終點年份
+export const tenureSummary = calculateTenureSummary(rawExperience.roles);
+
+export const profileContent: ProfileContent = hydrateProfileWithTenure(rawProfile, tenureSummary);
+export const experienceContent: ExperienceContent = hydrateExperienceWithTenure(
+  rawExperience,
+  tenureSummary,
+);
 export const knowledgeContent = knowledgeRaw as KnowledgeContent;
 
 export const allProjects: ProjectItem[] = Object.values(projectModules)

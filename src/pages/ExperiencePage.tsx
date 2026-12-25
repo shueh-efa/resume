@@ -1,5 +1,5 @@
 import { ExternalArrowIcon } from '../components/SketchIcons';
-import { experienceContent } from '../data/contentLoader';
+import { experienceContent, tenureSummary } from '../data/contentLoader';
 
 interface ExperiencePageProps {
   onExternalLinkClick: (linkId: string) => void;
@@ -12,7 +12,7 @@ export function ExperiencePage({ onExternalLinkClick }: ExperiencePageProps) {
       <section className="sketch-card sketch-notebook-page p-5 sm:p-7 space-y-5">
         <div className="space-y-1.5">
           <span className="text-sm font-hand font-bold" style={{ color: 'var(--pen-blue)' }}>
-            EXPERIENCE &amp; LEADERSHIP · 2007 → 2026
+            EXPERIENCE &amp; LEADERSHIP · 2007 → {tenureSummary.activeEndYear}
           </span>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
             <span className="sketch-underline">職涯時間軸與團隊領導力</span>
