@@ -213,7 +213,7 @@ export function LightboxModal({ image, onClose }: LightboxModalProps) {
         </div>
       </div>
 
-      {/* 可捲動與按住拖曳平移的大範圍檢視畫布 */}
+      {/* 可捲動與按住拖曳平移的大範圍檢視畫布（以 w-max + m-auto 避免 Flexbox 置中裁切左／上邊界） */}
       <div
         ref={viewportRef}
         onMouseDown={handleMouseDown}
@@ -221,11 +221,11 @@ export function LightboxModal({ image, onClose }: LightboxModalProps) {
         onMouseUp={stopDragging}
         onMouseLeave={stopDragging}
         onClick={(e) => e.stopPropagation()}
-        className={`mx-auto w-full max-w-7xl flex-1 overflow-auto rounded-xl border border-white/15 bg-black/40 p-4 sm:p-6 select-none ${
+        className={`mx-auto w-full max-w-7xl flex-1 overflow-auto rounded-xl border border-white/15 bg-black/40 select-none ${
           isDragging ? 'cursor-grabbing' : 'cursor-grab'
         }`}
       >
-        <div className="min-h-full min-w-full flex items-center justify-center">
+        <div className="w-max min-w-full min-h-full flex p-4 sm:p-6">
           {isSvg && image.svgMarkup ? (
             <div
               style={{
@@ -233,7 +233,7 @@ export function LightboxModal({ image, onClose }: LightboxModalProps) {
                 backgroundColor: 'var(--paper-card)',
                 borderColor: 'var(--sketch-border)',
               }}
-              className="shrink-0 rounded-xl border-2 p-5 sm:p-8 shadow-2xl transition-[width] duration-150 [&_svg]:!max-w-none [&_svg]:!w-full [&_svg]:!h-auto"
+              className="m-auto shrink-0 rounded-xl border-2 p-5 sm:p-8 shadow-2xl transition-[width] duration-150 [&_svg]:!max-w-none [&_svg]:!w-full [&_svg]:!h-auto"
               dangerouslySetInnerHTML={{ __html: image.svgMarkup }}
             />
           ) : image.src ? (
@@ -249,10 +249,14 @@ export function LightboxModal({ image, onClose }: LightboxModalProps) {
               style={
                 zoom === 100
                   ? undefined
-                  : { width: `${zoom}%`, maxWidth: 'none', maxHeight: 'none' }
+                  : {
+                      width: `${Math.round((960 * zoom) / 100)}px`,
+                      maxWidth: 'none',
+                      maxHeight: 'none',
+                    }
               }
-              className={`rounded-lg bg-white shadow-2xl transition-all duration-150 ${
-                zoom === 100 ? 'max-h-[80vh] max-w-full object-contain' : ''
+              className={`m-auto shrink-0 rounded-lg bg-white shadow-2xl transition-all duration-150 ${
+                zoom === 100 ? 'max-h-[78vh] max-w-full object-contain' : ''
               }`}
             />
           ) : null}
